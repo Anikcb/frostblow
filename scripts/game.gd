@@ -49,6 +49,7 @@ func _enter_tree() -> void:
 
 
 func _ready() -> void:
+	Sounds.start_wind(self)
 	hero.play_radius = world.play_radius
 	_reset_level()
 	hero.can_play = false
@@ -130,6 +131,7 @@ func _physics_process(delta: float) -> void:
 		if time_left <= 0.0 and not has_ultimate:
 			has_ultimate = true
 			hero.show_ultimate_gun(true)
+			Sounds.play(self, "ultimate_ready", -7.0)
 		_next_snowman -= delta
 		if _next_snowman <= 0.0:
 			_next_snowman = _gap_between_snowmen()
@@ -178,12 +180,14 @@ func use_ultimate() -> void:
 	has_ultimate = false
 	state = State.ULTIMATE
 	hero.show_ultimate_gun(false)
+	Sounds.play(self, "ultimate_blow", -3.0)
 	var wave := Shockwave.new()
 	wave.process_mode = PROCESS_MODE_PAUSABLE
 	wave.position = hero.global_position
 	add_child(wave)
 	await wave.finished
 	_end_level(State.CLEARED)
+	Sounds.play(self, "level_cleared", -7.0)
 	var next := level + 1
 	hud.show_message(
 		"Level %d cleared!" % level,

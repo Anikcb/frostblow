@@ -68,7 +68,10 @@ func _physics_process(delta: float) -> void:
 		global_position.x = flat.x
 		global_position.z = flat.y
 
+	var was_empty := charge < 1.0
 	charge = minf(1.0, charge + delta / recharge_time)
+	if can_play and was_empty and charge >= 1.0:
+		Sounds.play(get_parent(), "recharged", -15.0)
 	if can_play and charge >= 1.0 and Input.is_action_pressed("blow"):
 		blow()
 	_animate(delta)
@@ -88,6 +91,7 @@ func reset(at: Vector3) -> void:
 func freeze() -> void:
 	velocity = Vector3.ZERO
 	_set_ice(true)
+	Sounds.play(get_parent(), "freeze", -4.0)
 	SnowBurst.make(get_parent(), global_position + Vector3.UP, Vector3.UP * 2.0, 40, 1.2)
 
 
@@ -106,6 +110,7 @@ func show_ultimate_gun(on: bool) -> void:
 ## Shoots one gust at whatever is under the crosshair.
 func blow() -> void:
 	charge = 0.0
+	Sounds.play(get_parent(), "blow", -5.0, 0.06)
 	var muzzle: Vector3 = $Model/Gun/Muzzle.global_position
 	Gust.shoot(get_parent(), muzzle, _aim_point() - muzzle)
 	var gun: Node3D = $Model/Gun
@@ -126,7 +131,10 @@ func _aim_point() -> Vector3:
 
 func _animate(delta: float) -> void:
 	var speed := Vector2(velocity.x, velocity.z).length() / walk_speed
+	var steps := floori(_stride / PI)
 	_stride += delta * 11.0 * speed
+	if floori(_stride / PI) > steps:
+		Sounds.play(get_parent(), "snow_step", -17.0, 0.15)
 	var swing := sin(_stride) * 0.7 * speed
 	$Model/LegLeft.rotation.x = swing
 	$Model/LegRight.rotation.x = -swing
