@@ -2,16 +2,15 @@ class_name Gust
 extends Node3D
 ## One shot of the blow gun: a ring of wind that blows away the first snowman it meets.
 
-const SPEED := 34.0
-const REACH := 42.0
-const HIT_RADIUS := 1.25
-
+## The gun that made this wind, one of Choices.GUNS.
+var gun: Dictionary
 var direction := Vector3.FORWARD
 var _travelled := 0.0
 
 
-static func shoot(parent: Node, from: Vector3, towards: Vector3) -> void:
+static func shoot(parent: Node, from: Vector3, towards: Vector3, from_gun: Dictionary) -> void:
 	var gust := Gust.new()
+	gust.gun = from_gun
 	gust.direction = towards.normalized()
 	gust.process_mode = PROCESS_MODE_PAUSABLE
 	parent.add_child(gust)
@@ -36,12 +35,12 @@ func _ready() -> void:
 		ring.position.z = i * 0.45
 		add_child(ring)
 	scale = Vector3.ONE * 0.4
-	create_tween().tween_property(self, "scale", Vector3.ONE * 1.7, 0.6)
+	create_tween().tween_property(self, "scale", Vector3.ONE * 1.36 * gun.size, 0.6)
 
 
 func _physics_process(delta: float) -> void:
 	var from := global_position
-	var to := from + direction * SPEED * delta
+	var to: Vector3 = from + direction * gun.speed * delta
 
 	# The first thing on the way stops the wind: a tree, the ground or a snowman.
 	var query := PhysicsRayQueryParameters3D.create(from, to, World.GROUND | World.TREES)
@@ -54,7 +53,7 @@ func _physics_process(delta: float) -> void:
 	for snowman: Snowman in get_tree().get_nodes_in_group("snowmen"):
 		var middle := snowman.middle()
 		var near := Geometry3D.get_closest_point_to_segment(middle, from, to)
-		if near.distance_to(middle) < HIT_RADIUS and from.distance_to(middle) < hit_distance:
+		if near.distance_to(middle) < gun.size and from.distance_to(middle) < hit_distance:
 			hit = snowman
 			hit_distance = from.distance_to(middle)
 	if hit:
@@ -65,9 +64,9 @@ func _physics_process(delta: float) -> void:
 		return
 
 	global_position = to
-	_travelled += SPEED * delta
+	_travelled += gun.speed * delta
 	if wall:
 		SnowBurst.make(get_parent(), to, wall.normal * 2.0, 14, 0.7)
 		queue_free()
-	elif _travelled > REACH:
+	elif _travelled > gun.reach:
 		queue_free()

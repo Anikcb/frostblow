@@ -20,6 +20,9 @@ var play_radius := 60.0
 ## How full the blow gun is, from 0 (empty) to 1 (ready).
 var charge := 0.0
 
+## The chosen gun, one of Choices.GUNS.
+var gun: Dictionary = Choices.GUNS[0]
+
 var _stride := 0.0
 var _ignore_mouse_until := 0
 
@@ -30,6 +33,38 @@ var _ignore_mouse_until := 0
 
 func _ready() -> void:
 	$CameraPivot/Arm.add_excluded_object(get_rid())
+	wear(Choices.HEROES[0])
+	hold(gun)
+
+
+## Dresses the model as one of Choices.HEROES.
+func wear(who: Dictionary) -> void:
+	model.scale = Vector3(who.width, 1.0, who.width)
+	for hat in $Model/Hats.get_children():
+		hat.visible = hat.name == who.hat
+	for extra in $Model/Extras.get_children():
+		extra.visible = extra.name == who.extra
+	_paint(["Coat", "ArmLeft", "ArmRight"], who.coat)
+	_paint(["Hats/Pom/Shell", "Hats/Beanie/Shell", "Hats/Beanie/Fold", "Hats/EarFlaps/Shell", "Hats/Hood/Shell"], who.hat_color)
+	_paint(["Scarf"], who.scarf)
+	_paint(["Head", "Nose"], who.skin)
+	_paint(["Hair", "Extras/Beard/Hairs"], who.hair)
+	_paint(["LegLeft/TrouserLeft", "LegRight/TrouserRight"], who.trousers)
+
+
+func _paint(parts: Array, color: Color) -> void:
+	var cloth := StandardMaterial3D.new()
+	cloth.albedo_color = color
+	cloth.roughness = 0.85
+	for part: String in parts:
+		model.get_node(part).material_override = cloth
+
+
+## Puts one of Choices.GUNS in the hero's hands.
+func hold(new_gun: Dictionary) -> void:
+	gun = new_gun
+	for choice: Dictionary in Choices.GUNS:
+		model.get_node("Gun").get_node(choice.node).visible = choice == gun
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -112,21 +147,21 @@ func blow() -> void:
 	charge = 0.0
 	Sounds.play(get_parent(), "blow", -5.0, 0.06)
 	var muzzle: Vector3 = $Model/Gun/Muzzle.global_position
-	Gust.shoot(get_parent(), muzzle, _aim_point() - muzzle)
-	var gun: Node3D = $Model/Gun
-	gun.position.z = -0.25
-	create_tween().tween_property(gun, "position:z", -0.45, 0.25)
+	Gust.shoot(get_parent(), muzzle, _aim_point() - muzzle, gun)
+	var held: Node3D = $Model/Gun
+	held.position.z = -0.25
+	create_tween().tween_property(held, "position:z", -0.45, 0.25)
 
 
 func _aim_point() -> Vector3:
 	var ahead := -camera.global_basis.z
 	# Start level with the hero, so things behind the hero are never the target.
 	var from := camera.global_position + ahead * camera.global_position.distance_to(pivot.global_position)
-	var query := PhysicsRayQueryParameters3D.create(from, from + ahead * Gust.REACH, 1 | 2 | 8)
+	var query := PhysicsRayQueryParameters3D.create(from, from + ahead * gun.reach, 1 | 2 | 8)
 	var hit := get_world_3d().direct_space_state.intersect_ray(query)
 	if hit and from.distance_to(hit.position) > 2.5:
 		return hit.position
-	return from + ahead * Gust.REACH
+	return from + ahead * gun.reach
 
 
 func _animate(delta: float) -> void:

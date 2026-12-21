@@ -128,6 +128,151 @@ rim_enabled = true
 material = SubResource("ice")
 size = Vector3(1.15, 2.15, 1.5)
 
+[sub_resource type="StandardMaterial3D" id="goggle"]
+albedo_color = Color(0.98, 0.72, 0.2, 1)
+metallic = 0.7
+roughness = 0.15
+
+[sub_resource type="StandardMaterial3D" id="eye"]
+albedo_color = Color(0.06, 0.05, 0.06, 1)
+roughness = 0.3
+
+[sub_resource type="StandardMaterial3D" id="steel"]
+albedo_color = Color(0.55, 0.68, 0.78, 1)
+metallic = 0.7
+roughness = 0.3
+
+[sub_resource type="StandardMaterial3D" id="horn"]
+albedo_color = Color(0.72, 0.2, 0.16, 1)
+metallic = 0.3
+roughness = 0.35
+
+[sub_resource type="SphereMesh" id="extra_1"]
+material = SubResource("eye")
+radius = 0.027
+height = 0.054
+
+[sub_resource type="SphereMesh" id="extra_2"]
+material = SubResource("eye")
+radius = 0.027
+height = 0.054
+
+[sub_resource type="SphereMesh" id="extra_3"]
+material = SubResource("skin")
+radius = 0.034
+height = 0.068
+
+[sub_resource type="SphereMesh" id="extra_4"]
+material = SubResource("dark")
+radius = 0.21
+height = 0.42
+
+[sub_resource type="SphereMesh" id="extra_5"]
+material = SubResource("coat")
+radius = 0.225
+height = 0.29
+is_hemisphere = true
+
+[sub_resource type="TorusMesh" id="extra_6"]
+material = SubResource("coat")
+inner_radius = 0.17
+outer_radius = 0.24
+
+[sub_resource type="SphereMesh" id="extra_7"]
+material = SubResource("coat")
+radius = 0.235
+height = 0.23
+is_hemisphere = true
+
+[sub_resource type="BoxMesh" id="extra_8"]
+material = SubResource("fur")
+size = Vector3(0.3, 0.13, 0.06)
+
+[sub_resource type="BoxMesh" id="extra_9"]
+material = SubResource("fur")
+size = Vector3(0.06, 0.27, 0.2)
+
+[sub_resource type="BoxMesh" id="extra_10"]
+material = SubResource("fur")
+size = Vector3(0.06, 0.27, 0.2)
+
+[sub_resource type="SphereMesh" id="extra_11"]
+material = SubResource("coat")
+radius = 0.275
+height = 0.55
+
+[sub_resource type="TorusMesh" id="extra_12"]
+material = SubResource("fur")
+inner_radius = 0.185
+outer_radius = 0.295
+
+[sub_resource type="SphereMesh" id="extra_13"]
+material = SubResource("dark")
+radius = 0.165
+height = 0.33
+
+[sub_resource type="CylinderMesh" id="extra_14"]
+material = SubResource("goggle")
+top_radius = 0.068
+bottom_radius = 0.075
+height = 0.05
+
+[sub_resource type="CylinderMesh" id="extra_15"]
+material = SubResource("goggle")
+top_radius = 0.068
+bottom_radius = 0.075
+height = 0.05
+
+[sub_resource type="TorusMesh" id="extra_16"]
+material = SubResource("eye")
+inner_radius = 0.205
+outer_radius = 0.245
+
+[sub_resource type="CapsuleMesh" id="extra_17"]
+material = SubResource("steel")
+radius = 0.075
+height = 0.5
+
+[sub_resource type="CylinderMesh" id="extra_18"]
+material = SubResource("gun")
+top_radius = 0.04
+bottom_radius = 0.055
+height = 1.25
+
+[sub_resource type="CylinderMesh" id="extra_19"]
+material = SubResource("steel")
+top_radius = 0.07
+bottom_radius = 0.07
+height = 0.06
+
+[sub_resource type="CylinderMesh" id="extra_20"]
+material = SubResource("steel")
+top_radius = 0.075
+bottom_radius = 0.075
+height = 0.09
+
+[sub_resource type="SphereMesh" id="extra_21"]
+material = SubResource("gun")
+radius = 0.16
+height = 0.32
+
+[sub_resource type="CylinderMesh" id="extra_22"]
+material = SubResource("gun")
+top_radius = 0.09
+bottom_radius = 0.09
+height = 0.5
+
+[sub_resource type="CylinderMesh" id="extra_23"]
+material = SubResource("horn")
+top_radius = 0.09
+bottom_radius = 0.33
+height = 0.42
+
+[sub_resource type="TorusMesh" id="extra_24"]
+material = SubResource("brass")
+inner_radius = 0.29
+outer_radius = 0.36
+
 [node name="Hero" type="CharacterBody3D"]
 collision_layer = 4
 collision_mask = 3
@@ -156,15 +301,19 @@ mesh = SubResource("mesh_Scarf")
 position = Vector3(0, 1.58, 0)
 mesh = SubResource("mesh_Head")
 
-[node name="Hat" type="MeshInstance3D" parent="Model"]
+[node name="Hats" type="Node3D" parent="Model"]
+
+[node name="Pom" type="Node3D" parent="Model/Hats"]
+
+[node name="Shell" type="MeshInstance3D" parent="Model/Hats/Pom"]
 position = Vector3(0, 1.63, 0)
 mesh = SubResource("mesh_Hat")
 
-[node name="HatTrim" type="MeshInstance3D" parent="Model"]
+[node name="Trim" type="MeshInstance3D" parent="Model/Hats/Pom"]
 position = Vector3(0, 1.64, 0)
 mesh = SubResource("mesh_HatTrim")
 
-[node name="HatBall" type="MeshInstance3D" parent="Model"]
+[node name="Ball" type="MeshInstance3D" parent="Model/Hats/Pom"]
 position = Vector3(0, 1.88, 0)
 mesh = SubResource("mesh_HatBall")
 
@@ -203,17 +352,19 @@ mesh = SubResource("mesh_BootRight")
 [node name="Gun" type="Node3D" parent="Model"]
 position = Vector3(0.26, 1.12, -0.45)
 
-[node name="Tank" type="MeshInstance3D" parent="Model/Gun"]
+[node name="Classic" type="Node3D" parent="Model/Gun"]
+
+[node name="Tank" type="MeshInstance3D" parent="Model/Gun/Classic"]
 position = Vector3(0, 0.11, 0.1)
 rotation_degrees = Vector3(90, 0, 0)
 mesh = SubResource("mesh_Tank")
 
-[node name="Barrel" type="MeshInstance3D" parent="Model/Gun"]
+[node name="Barrel" type="MeshInstance3D" parent="Model/Gun/Classic"]
 position = Vector3(0, 0, -0.2)
 rotation_degrees = Vector3(90, 0, 0)
 mesh = SubResource("mesh_Barrel")
 
-[node name="Nozzle" type="MeshInstance3D" parent="Model/Gun"]
+[node name="Nozzle" type="MeshInstance3D" parent="Model/Gun/Classic"]
 position = Vector3(0, 0, -0.66)
 rotation_degrees = Vector3(90, 0, 0)
 mesh = SubResource("mesh_Nozzle")
@@ -246,3 +397,133 @@ visible = false
 position = Vector3(0, 1.02, -0.2)
 rotation_degrees = Vector3(0, 8, 0)
 mesh = SubResource("mesh_ice")
+
+[node name="EyeLeft" type="MeshInstance3D" parent="Model"]
+position = Vector3(-0.075, 1.6, -0.18)
+mesh = SubResource("extra_1")
+
+[node name="EyeRight" type="MeshInstance3D" parent="Model"]
+position = Vector3(0.075, 1.6, -0.18)
+mesh = SubResource("extra_2")
+
+[node name="Nose" type="MeshInstance3D" parent="Model"]
+position = Vector3(0, 1.55, -0.2)
+mesh = SubResource("extra_3")
+
+[node name="Hair" type="MeshInstance3D" parent="Model"]
+position = Vector3(0, 1.575, 0.035)
+mesh = SubResource("extra_4")
+
+[node name="Beanie" type="Node3D" parent="Model/Hats"]
+visible = false
+
+[node name="Shell" type="MeshInstance3D" parent="Model/Hats/Beanie"]
+position = Vector3(0, 1.65, 0)
+mesh = SubResource("extra_5")
+
+[node name="Fold" type="MeshInstance3D" parent="Model/Hats/Beanie"]
+position = Vector3(0, 1.67, 0)
+mesh = SubResource("extra_6")
+
+[node name="EarFlaps" type="Node3D" parent="Model/Hats"]
+visible = false
+
+[node name="Shell" type="MeshInstance3D" parent="Model/Hats/EarFlaps"]
+position = Vector3(0, 1.66, 0)
+mesh = SubResource("extra_7")
+
+[node name="Front" type="MeshInstance3D" parent="Model/Hats/EarFlaps"]
+position = Vector3(0, 1.74, -0.2)
+rotation_degrees = Vector3(-14, 0, 0)
+mesh = SubResource("extra_8")
+
+[node name="FlapLeft" type="MeshInstance3D" parent="Model/Hats/EarFlaps"]
+position = Vector3(-0.215, 1.57, 0.01)
+mesh = SubResource("extra_9")
+
+[node name="FlapRight" type="MeshInstance3D" parent="Model/Hats/EarFlaps"]
+position = Vector3(0.215, 1.57, 0.01)
+mesh = SubResource("extra_10")
+
+[node name="Hood" type="Node3D" parent="Model/Hats"]
+visible = false
+
+[node name="Shell" type="MeshInstance3D" parent="Model/Hats/Hood"]
+position = Vector3(0, 1.6, 0.1)
+mesh = SubResource("extra_11")
+
+[node name="Trim" type="MeshInstance3D" parent="Model/Hats/Hood"]
+position = Vector3(0, 1.6, -0.05)
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("extra_12")
+
+[node name="Extras" type="Node3D" parent="Model"]
+
+[node name="Beard" type="Node3D" parent="Model/Extras"]
+visible = false
+
+[node name="Hairs" type="MeshInstance3D" parent="Model/Extras/Beard"]
+position = Vector3(0, 1.47, -0.085)
+mesh = SubResource("extra_13")
+
+[node name="Goggles" type="Node3D" parent="Model/Extras"]
+visible = false
+
+[node name="LensLeft" type="MeshInstance3D" parent="Model/Extras/Goggles"]
+position = Vector3(-0.085, 1.75, -0.215)
+rotation_degrees = Vector3(-78, 0, 0)
+mesh = SubResource("extra_14")
+
+[node name="LensRight" type="MeshInstance3D" parent="Model/Extras/Goggles"]
+position = Vector3(0.085, 1.75, -0.215)
+rotation_degrees = Vector3(-78, 0, 0)
+mesh = SubResource("extra_15")
+
+[node name="Strap" type="MeshInstance3D" parent="Model/Extras/Goggles"]
+position = Vector3(0, 1.74, 0)
+mesh = SubResource("extra_16")
+
+[node name="LongPipe" type="Node3D" parent="Model/Gun"]
+visible = false
+
+[node name="Tank" type="MeshInstance3D" parent="Model/Gun/LongPipe"]
+position = Vector3(0, 0.11, 0.08)
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("extra_17")
+
+[node name="Barrel" type="MeshInstance3D" parent="Model/Gun/LongPipe"]
+position = Vector3(0, 0, -0.42)
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("extra_18")
+
+[node name="RingBack" type="MeshInstance3D" parent="Model/Gun/LongPipe"]
+position = Vector3(0, 0, -0.45)
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("extra_19")
+
+[node name="RingFront" type="MeshInstance3D" parent="Model/Gun/LongPipe"]
+position = Vector3(0, 0, -1.03)
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("extra_20")
+
+[node name="WideHorn" type="Node3D" parent="Model/Gun"]
+visible = false
+
+[node name="Tank" type="MeshInstance3D" parent="Model/Gun/WideHorn"]
+position = Vector3(0, 0.1, 0.08)
+mesh = SubResource("extra_21")
+
+[node name="Barrel" type="MeshInstance3D" parent="Model/Gun/WideHorn"]
+position = Vector3(0, 0, -0.12)
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("extra_22")
+
+[node name="Horn" type="MeshInstance3D" parent="Model/Gun/WideHorn"]
+position = Vector3(0, 0, -0.52)
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("extra_23")
+
+[node name="Rim" type="MeshInstance3D" parent="Model/Gun/WideHorn"]
+position = Vector3(0, 0, -0.73)
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("extra_24")
