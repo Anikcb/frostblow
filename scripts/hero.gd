@@ -67,7 +67,7 @@ func wear(who: Dictionary) -> void:
 func _exit_tree() -> void:
 	for santa: Santa in _santas.values():
 		if not santa.is_inside_tree():
-			santa.queue_free()
+			santa.free()
 
 
 ## Puts one of Choices.GUNS in the hero's hands.

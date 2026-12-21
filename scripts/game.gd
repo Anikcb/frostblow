@@ -59,8 +59,9 @@ func _ready() -> void:
 	hud.continue_pressed.connect(_continue)
 	hud.quit_pressed.connect(get_tree().quit)
 	hud.change_pressed.connect(_open_chooser)
-	hud.hero_step.connect(func(step: int) -> void: _choose(step, 0))
-	hud.gun_step.connect(func(step: int) -> void: _choose(0, step))
+	hud.chooser.build($WorldEnvironment.environment)
+	hud.chooser.hero_picked.connect(func(index: int) -> void: _choose(index - _hero_choice, 0))
+	hud.chooser.gun_picked.connect(func(index: int) -> void: _choose(0, index - _gun_choice))
 	_show_title()
 
 
@@ -130,8 +131,8 @@ func _open_chooser() -> void:
 	var ground := world.ground_point(0, 0)
 	$Stage.position = ground + Vector3.UP * Hero.STAGE_HEIGHT
 	$Stage.show()
-	choose_camera.position = ground + Vector3(0, 1.75, 4.9)
-	choose_camera.look_at(ground + Vector3(0, 0.5, 0))
+	choose_camera.position = ground + Vector3(0, 1.75, 5.5)
+	choose_camera.look_at(ground + Vector3(0, 0.9, 0))
 	choose_camera.make_current()
 	_choose(0, 0)
 
@@ -141,7 +142,7 @@ func _choose(hero_step: int, gun_step: int) -> void:
 	_gun_choice = posmod(_gun_choice + gun_step, Choices.GUNS.size())
 	hero.wear(Choices.HEROES[_hero_choice])
 	hero.hold(Choices.GUNS[_gun_choice])
-	hud.show_chooser(Choices.HEROES[_hero_choice], Choices.GUNS[_gun_choice])
+	hud.show_chooser(_hero_choice, _gun_choice)
 	if hero_step != 0:
 		Sounds.play(self, "recharged", -18.0)
 	elif gun_step != 0:
