@@ -6,7 +6,7 @@ A simple 3D survival game made in [Godot](https://godotengine.org). You are alon
 
 ## Choose your hero and gun
 
-Before you play, pick one of four people (Mika, Bruno, Suri or Leo) and one of three blow guns. The people only look different, but each gun blows differently.
+Before you play, pick one of four people (Mika, Bruno, Suri or Leo) and one of three blow guns. The hero stands on a rotating stage, and you can drag to turn the view by hand. The people only look different, but each gun blows differently and has its own sound.
 
 ![The selection screen, with a hero holding a blow gun](docs/choose.png)
 
@@ -44,6 +44,6 @@ You need Godot 4.8 or newer.
 ## Change the game
 
 - **Difficulty:** open `scenes/main.tscn` and click **Main**. Level times, recharge time, and snowman speed and numbers are in the Inspector.
-- **Heroes and guns:** edit the lists in `scripts/choices.gd`. The 3D shapes are in `scenes/hero.tscn`.
+- **Heroes and guns:** edit the lists in `scripts/choices.gd`. The 3D shapes are in `scenes/hero.tscn` and `scenes/guns`.
 - **Forest:** click **World** in the same scene to change the number of trees, the hills or the forest layout.
 - **Sounds:** replace a file in `sounds`, or edit `tools/make_sounds.py` and run `python3 tools/make_sounds.py`.
