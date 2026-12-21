@@ -7,10 +7,16 @@ extends CharacterBody3D
 ## How fast the arrow keys turn the camera, in turns per second.
 @export var key_turn_speed := 0.35
 
+## Seconds the blow gun needs before it can blow again.
+@export var recharge_time := 2.0
+
 ## The game switches this on while a level is being played.
 var can_play := true
 ## How far from the middle of the map the hero may go.
 var play_radius := 60.0
+
+## How full the blow gun is, from 0 (empty) to 1 (ready).
+var charge := 0.0
 
 var _stride := 0.0
 var _ignore_mouse_until := 0
@@ -60,7 +66,31 @@ func _physics_process(delta: float) -> void:
 		global_position.x = flat.x
 		global_position.z = flat.y
 
+	charge = minf(1.0, charge + delta / recharge_time)
+	if can_play and charge >= 1.0 and Input.is_action_pressed("blow"):
+		blow()
 	_animate(delta)
+
+
+## Shoots one gust at whatever is under the crosshair.
+func blow() -> void:
+	charge = 0.0
+	var muzzle: Vector3 = $Model/Gun/Muzzle.global_position
+	Gust.shoot(get_parent(), muzzle, _aim_point() - muzzle)
+	var gun: Node3D = $Model/Gun
+	gun.position.z = -0.25
+	create_tween().tween_property(gun, "position:z", -0.45, 0.25)
+
+
+func _aim_point() -> Vector3:
+	var ahead := -camera.global_basis.z
+	# Start level with the hero, so things behind the hero are never the target.
+	var from := camera.global_position + ahead * camera.global_position.distance_to(pivot.global_position)
+	var query := PhysicsRayQueryParameters3D.create(from, from + ahead * Gust.REACH, 1 | 2 | 8)
+	var hit := get_world_3d().direct_space_state.intersect_ray(query)
+	if hit and from.distance_to(hit.position) > 2.5:
+		return hit.position
+	return from + ahead * Gust.REACH
 
 
 func _animate(delta: float) -> void:
