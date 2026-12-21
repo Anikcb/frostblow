@@ -4,6 +4,10 @@ extends CanvasLayer
 
 signal continue_pressed
 signal quit_pressed
+signal change_pressed
+## +1 for the next one, -1 for the one before.
+signal hero_step(step: int)
+signal gun_step(step: int)
 
 const DARK := Color(0.07, 0.12, 0.2)
 const GOLD := Color(1.0, 0.76, 0.3)
@@ -24,6 +28,13 @@ var _title := Label.new()
 var _text := Label.new()
 var _button := Button.new()
 var _quit := Button.new()
+var _change := Button.new()
+var _chooser := PanelContainer.new()
+var _hero_name := Label.new()
+var _hero_about := Label.new()
+var _gun_name := Label.new()
+var _gun_about := Label.new()
+var _gun_stats := Label.new()
 
 
 func _ready() -> void:
@@ -67,6 +78,7 @@ func _ready() -> void:
 	_place(_gun_bar, _playing, Control.PRESET_CENTER_BOTTOM, Rect2(-150, -46, 300, 18))
 
 	_build_panel()
+	_build_chooser()
 
 
 func _build_panel() -> void:
@@ -90,10 +102,80 @@ func _build_panel() -> void:
 	_style_button(_button, GOLD, DARK)
 	_button.pressed.connect(continue_pressed.emit)
 	lines.add_child(_button)
+	_change.text = "Change hero or gun"
+	_style_button(_change, Color(1, 1, 1, 0.14), Color.WHITE)
+	_change.pressed.connect(change_pressed.emit)
+	lines.add_child(_change)
 	_quit.text = "Quit game"
 	_style_button(_quit, Color(1, 1, 1, 0.14), Color.WHITE)
 	_quit.pressed.connect(quit_pressed.emit)
 	lines.add_child(_quit)
+
+
+## The bar at the bottom of the selection screen: hero, gun and the Play button.
+func _build_chooser() -> void:
+	var box := StyleBoxFlat.new()
+	box.bg_color = Color(DARK, 0.86)
+	box.set_corner_radius_all(18)
+	box.set_content_margin_all(22)
+	_chooser.add_theme_stylebox_override("panel", box)
+	_place(_chooser, self, Control.PRESET_CENTER_BOTTOM, Rect2(-500, -262, 1000, 240))
+	_chooser.hide()
+	var rows := VBoxContainer.new()
+	rows.add_theme_constant_override("separation", 14)
+	_chooser.add_child(rows)
+	var columns := HBoxContainer.new()
+	columns.add_theme_constant_override("separation", 40)
+	rows.add_child(columns)
+	columns.add_child(_make_picker("Hero", hero_step, [_hero_name, _hero_about]))
+	columns.add_child(_make_picker("Blow gun", gun_step, [_gun_name, _gun_about, _gun_stats]))
+	var play := Button.new()
+	play.text = "Play"
+	_style_button(play, GOLD, DARK)
+	play.pressed.connect(continue_pressed.emit)
+	rows.add_child(play)
+
+
+## One column with a heading, an arrow button on each side, and text between them.
+func _make_picker(heading: String, step: Signal, texts: Array[Label]) -> Control:
+	var column := VBoxContainer.new()
+	column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var title := Label.new()
+	title.text = heading
+	_style(title, 18, HORIZONTAL_ALIGNMENT_CENTER)
+	title.add_theme_color_override("font_color", GOLD)
+	title.add_theme_constant_override("outline_size", 0)
+	column.add_child(title)
+	var row := HBoxContainer.new()
+	column.add_child(row)
+	var middle := VBoxContainer.new()
+	middle.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	for text in texts:
+		_style(text, 30 if text == texts[0] else 17, HORIZONTAL_ALIGNMENT_CENTER)
+		text.add_theme_constant_override("outline_size", 0)
+		middle.add_child(text)
+	for side: int in [-1, 1]:
+		var arrow := Button.new()
+		arrow.text = "<" if side < 0 else ">"
+		_style_button(arrow, Color(1, 1, 1, 0.14), Color.WHITE)
+		arrow.custom_minimum_size = Vector2(52, 52)
+		arrow.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+		arrow.pressed.connect(func() -> void: step.emit(side))
+		row.add_child(arrow)
+		if side < 0:
+			row.add_child(middle)
+	return column
+
+
+func show_chooser(who: Dictionary, gun: Dictionary) -> void:
+	_hero_name.text = who.name
+	_hero_about.text = who.about
+	_gun_name.text = gun.name
+	_gun_about.text = gun.about
+	_gun_stats.text = "Speed %d   Reach %d m   Width %.1f m" % [gun.speed, gun.reach, gun.size * 2.0]
+	_panel.hide()
+	_playing.hide()
+	_chooser.show()
 
 
 func _style_button(button: Button, color: Color, text_color: Color) -> void:
@@ -129,7 +211,9 @@ func _place(control: Control, parent: Node, preset: Control.LayoutPreset, area :
 	control.offset_bottom = area.end.y
 
 
-func show_message(title: String, text: String, button: String, color := Color.WHITE) -> void:
+func show_message(title: String, text: String, button: String, color := Color.WHITE, can_change := false) -> void:
+	_change.visible = can_change
+	_chooser.hide()
 	_title.text = title
 	_title.add_theme_color_override("font_color", color)
 	_text.text = text
@@ -140,6 +224,7 @@ func show_message(title: String, text: String, button: String, color := Color.WH
 
 func hide_message() -> void:
 	_panel.hide()
+	_chooser.hide()
 	_playing.show()
 
 

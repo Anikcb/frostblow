@@ -86,3 +86,7 @@ follow = NodePath("../Hero")
 
 [node name="Hud" type="CanvasLayer" parent="."]
 script = ExtResource("hud")
+
+[node name="ChooseCamera" type="Camera3D" parent="."]
+fov = 45.0
+far = 200.0

@@ -4,6 +4,20 @@ A simple 3D survival game made in [Godot](https://godotengine.org). You are alon
 
 ![The hero blowing away a snowman in the snowy forest](docs/screenshot.png)
 
+## Choose your hero and gun
+
+Before you play, pick one of four people (Mika, Bruno, Suri or Leo) and one of three blow guns. The people only look different, but each gun blows differently.
+
+![The selection screen, with a hero holding a blow gun](docs/choose.png)
+
+| Gun | Best for |
+|---|---|
+| Classic | Good at everything |
+| Long Pipe | Very fast and far, but you must aim well |
+| Wide Horn | Hard to miss, but only works up close |
+
+You can change both after you freeze or clear a level.
+
 ## How to play
 
 - Your **blow gun** blows away one snowman per shot, then needs 2 to 3 seconds to recharge.
@@ -30,5 +44,6 @@ You need Godot 4.8 or newer.
 ## Change the game
 
 - **Difficulty:** open `scenes/main.tscn` and click **Main**. Level times, recharge time, and snowman speed and numbers are in the Inspector.
+- **Heroes and guns:** edit the lists in `scripts/choices.gd`. The 3D shapes are in `scenes/hero.tscn`.
 - **Forest:** click **World** in the same scene to change the number of trees, the hills or the forest layout.
 - **Sounds:** replace a file in `sounds`, or edit `tools/make_sounds.py` and run `python3 tools/make_sounds.py`.

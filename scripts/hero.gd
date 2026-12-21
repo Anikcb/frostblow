@@ -20,6 +20,12 @@ var play_radius := 60.0
 ## How full the blow gun is, from 0 (empty) to 1 (ready).
 var charge := 0.0
 
+## True on the selection screen, where the hero turns slowly to show off.
+var posing := false:
+	set(on):
+		posing = on
+		model.rotation.y = 0.0
+
 ## The chosen gun, one of Choices.GUNS.
 var gun: Dictionary = Choices.GUNS[0]
 
@@ -173,4 +179,6 @@ func _animate(delta: float) -> void:
 	var swing := sin(_stride) * 0.7 * speed
 	$Model/LegLeft.rotation.x = swing
 	$Model/LegRight.rotation.x = -swing
+	if posing:
+		model.rotation.y = 0.5 + 0.45 * sin(Time.get_ticks_msec() * 0.0009)
 	model.position.y = absf(sin(_stride)) * 0.05 * speed

@@ -2,7 +2,7 @@ class_name Game
 extends Node3D
 ## The rules: levels, the survival timer, snowmen appearing, winning and freezing.
 
-enum State { TITLE, PLAYING, ULTIMATE, FROZEN, CLEARED }
+enum State { TITLE, PLAYING, ULTIMATE, FROZEN, CLEARED, CHOOSING }
 
 const SNOWMAN := preload("res://scenes/snowman.tscn")
 
@@ -35,6 +35,8 @@ var time_left := 0.0
 var blown := 0
 var has_ultimate := false
 
+var _hero_choice := 0
+var _gun_choice := 0
 var _next_snowman := 0.0
 var _ignore_start_until := 0
 
@@ -42,6 +44,7 @@ var _ignore_start_until := 0
 @onready var hero: Hero = $Hero
 @onready var snowmen: Node3D = $Snowmen
 @onready var hud: Hud = $Hud
+@onready var choose_camera: Camera3D = $ChooseCamera
 
 
 func _enter_tree() -> void:
@@ -55,6 +58,14 @@ func _ready() -> void:
 	hero.can_play = false
 	hud.continue_pressed.connect(_continue)
 	hud.quit_pressed.connect(get_tree().quit)
+	hud.change_pressed.connect(_open_chooser)
+	hud.hero_step.connect(func(step: int) -> void: _choose(step, 0))
+	hud.gun_step.connect(func(step: int) -> void: _choose(0, step))
+	_show_title()
+
+
+func _show_title() -> void:
+	state = State.TITLE
 	hud.show_message(
 		"Frostblow",
 		"Do not let a snowman touch you, or you will freeze.\nStay alive until the timer ends to get the Ultimate Blow Gun.\n\n"
@@ -73,6 +84,15 @@ func _notification(what: int) -> void:
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("start"):
 		_continue()
+	elif state == State.CHOOSING:
+		if event.is_action_pressed("move_left") or event.is_action_pressed("turn_left"):
+			_choose(-1, 0)
+		elif event.is_action_pressed("move_right") or event.is_action_pressed("turn_right"):
+			_choose(1, 0)
+		elif event.is_action_pressed("move_forward"):
+			_choose(0, -1)
+		elif event.is_action_pressed("move_back"):
+			_choose(0, 1)
 	elif event.is_action_pressed("pause"):
 		_pause()
 	elif event.is_action_pressed("ultimate") and has_ultimate and not get_tree().paused:
@@ -90,8 +110,37 @@ func _continue() -> void:
 			State.CLEARED:
 				level += 1
 				start_level()
-			State.TITLE, State.FROZEN:
+			State.TITLE:
+				_open_chooser()
+			State.FROZEN, State.CHOOSING:
 				start_level()
+
+
+## Shows the hero up close, so the player can pick a person and a gun.
+func _open_chooser() -> void:
+	if Time.get_ticks_msec() < _ignore_start_until:
+		return
+	if state == State.CLEARED:
+		level += 1
+	state = State.CHOOSING
+	_reset_level()
+	# Turn the hero to the sun and look at the face.
+	hero.rotation.y = PI
+	hero.posing = true
+	choose_camera.position = hero.position + Vector3(0, 1.5, 4.7)
+	choose_camera.look_at(hero.position + Vector3(0, 0.36, 0))
+	choose_camera.make_current()
+	_choose(0, 0)
+
+
+func _choose(hero_step: int, gun_step: int) -> void:
+	_hero_choice = posmod(_hero_choice + hero_step, Choices.HEROES.size())
+	_gun_choice = posmod(_gun_choice + gun_step, Choices.GUNS.size())
+	hero.wear(Choices.HEROES[_hero_choice])
+	hero.hold(Choices.GUNS[_gun_choice])
+	hud.show_chooser(Choices.HEROES[_hero_choice], Choices.GUNS[_gun_choice])
+	if hero_step != 0 or gun_step != 0:
+		Sounds.play(self, "recharged", -18.0)
 
 
 func _pause() -> void:
@@ -118,6 +167,8 @@ func _reset_level() -> void:
 func start_level() -> void:
 	_reset_level()
 	state = State.PLAYING
+	hero.posing = false
+	hero.camera.make_current()
 	hero.can_play = true
 	hero.capture_mouse()
 	hud.hide_message()
@@ -193,7 +244,8 @@ func use_ultimate() -> void:
 		"Level %d cleared!" % level,
 		"You blew away %d snowmen.\n\nLevel %d is harder: more snowmen, and they are faster." % [blown, next],
 		"Play level %d" % next,
-		Hud.GOLD
+		Hud.GOLD,
+		true
 	)
 
 
@@ -210,7 +262,8 @@ func _on_hero_touched() -> void:
 		"You froze!",
 		"A snowman touched you on level %d.\nYou blew away %d snowmen and had %d seconds left." % [level, blown, ceili(time_left)],
 		"Try again",
-		Hud.ICE
+		Hud.ICE,
+		true
 	)
 
 
