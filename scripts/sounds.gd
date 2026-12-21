@@ -49,5 +49,6 @@ static func start_wind(parent: Node) -> void:
 	var player := AudioStreamPlayer.new()
 	player.stream = wind
 	player.volume_db = -17.0
+	player.process_mode = Node.PROCESS_MODE_PAUSABLE
 	parent.add_child(player)
 	player.play()

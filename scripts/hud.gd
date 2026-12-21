@@ -21,6 +21,7 @@ var _gun_text := Label.new()
 var _gun_bar := ProgressBar.new()
 var _gun_fill := StyleBoxFlat.new()
 var _ultimate := Label.new()
+var _pause_hint := Label.new()
 var _frost := ColorRect.new()
 var _playing := Control.new()
 var _panel := PanelContainer.new()
@@ -63,6 +64,9 @@ func _ready() -> void:
 	_ultimate.text = "ULTIMATE BLOW GUN!  Press Q or right-click"
 	_ultimate.add_theme_color_override("font_color", GOLD)
 	_place(_ultimate, _playing, Control.PRESET_CENTER_TOP, Rect2(-400, 80, 800, 44))
+	_style(_pause_hint, 20, HORIZONTAL_ALIGNMENT_LEFT)
+	_pause_hint.text = "P or Esc: pause"
+	_place(_pause_hint, _playing, Control.PRESET_BOTTOM_LEFT, Rect2(28, -50, 260, 30))
 	_style(_gun_text, 20, HORIZONTAL_ALIGNMENT_CENTER)
 	_place(_gun_text, _playing, Control.PRESET_CENTER_BOTTOM, Rect2(-150, -78, 300, 28))
 

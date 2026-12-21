@@ -70,7 +70,7 @@ func _show_title() -> void:
 		"Frostblow",
 		"Do not let a snowman touch you, or you will freeze.\nStay alive until the timer ends to get the Ultimate Blow Gun.\n\n"
 		+ "Move:  W A S D     Look:  mouse or left / right arrows\n"
-		+ "Blow:  left click or Space     Ultimate:  Q or right-click\nPause and free the pointer:  Esc",
+		+ "Blow:  left click or Space     Ultimate:  Q or right-click\nPause and free the pointer:  P or Esc",
 		"Start"
 	)
 

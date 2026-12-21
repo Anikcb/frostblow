@@ -31,7 +31,7 @@ You can change both after you freeze or clear a level.
 | Look | Mouse, or left and right arrows |
 | Blow | Left click or Space |
 | Ultimate | Q or right-click |
-| Pause and free the pointer | Esc |
+| Pause and free the pointer | P or Esc |
 
 ## Run the game
 

@@ -14,7 +14,7 @@ static func setup() -> void:
 	_keys("ultimate", [KEY_Q])
 	_mouse("ultimate", MOUSE_BUTTON_RIGHT)
 	_keys("start", [KEY_ENTER, KEY_KP_ENTER])
-	_keys("pause", [KEY_ESCAPE])
+	_keys("pause", [KEY_ESCAPE, KEY_P])
 
 
 static func _keys(action: StringName, keys: Array) -> void:
@@ -24,6 +24,11 @@ static func _keys(action: StringName, keys: Array) -> void:
 		var event := InputEventKey.new()
 		event.physical_keycode = key
 		InputMap.action_add_event(action, event)
+		# Pause must always work, so also accept the key by its printed name.
+		if action == &"pause":
+			var named := InputEventKey.new()
+			named.keycode = key
+			InputMap.action_add_event(action, named)
 
 
 static func _mouse(action: StringName, button: MouseButton) -> void:
