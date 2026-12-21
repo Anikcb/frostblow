@@ -56,7 +56,7 @@ func _ready() -> void:
 	hud.continue_pressed.connect(_continue)
 	hud.quit_pressed.connect(get_tree().quit)
 	hud.show_message(
-		"Snowmen Survival",
+		"Frostblow",
 		"Do not let a snowman touch you, or you will freeze.\nStay alive until the timer ends to get the Ultimate Blow Gun.\n\n"
 		+ "Move:  W A S D     Look:  mouse or left / right arrows\n"
 		+ "Blow:  left click or Space     Ultimate:  Q or right-click\nPause and free the pointer:  Esc",
