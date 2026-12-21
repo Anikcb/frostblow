@@ -130,7 +130,8 @@ func update_status(level: int, seconds_left: float, blown: int, charge: float, u
 	_gun_fill.bg_color = ICE if ready else Color(0.75, 0.82, 0.9)
 	_crosshair.modulate = Color.WHITE if ready else Color(1, 1, 1, 0.35)
 	_ultimate.visible = ultimate
-	_ultimate.modulate.a = 0.7 + 0.3 * sin(Time.get_ticks_msec() * 0.008)
+	var pulse := 0.5 + 0.5 * sin(Time.get_ticks_msec() * 0.008)
+	_ultimate.add_theme_color_override("font_color", GOLD.lerp(Color.WHITE, pulse * 0.7))
 
 
 func set_frost(amount: float) -> void:
