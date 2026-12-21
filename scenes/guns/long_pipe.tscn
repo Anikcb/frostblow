@@ -1,0 +1,427 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="black"]
+albedo_color = Color(0.07, 0.085, 0.11, 1)
+metallic = 0.6
+roughness = 0.25
+
+[sub_resource type="StandardMaterial3D" id="glow"]
+resource_local_to_scene = true
+albedo_color = Color(0.3, 0.22, 1.0, 1)
+emission_enabled = true
+emission = Color(0.3, 0.22, 1.0, 1)
+emission_energy_multiplier = 2.5
+
+[sub_resource type="StandardMaterial3D" id="ivory"]
+albedo_color = Color(0.95, 0.92, 0.84, 1)
+roughness = 0.3
+
+[sub_resource type="StandardMaterial3D" id="navy"]
+albedo_color = Color(0.05, 0.13, 0.36, 1)
+metallic = 0.35
+roughness = 0.18
+clearcoat_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="silver"]
+albedo_color = Color(0.82, 0.86, 0.92, 1)
+metallic = 0.9
+roughness = 0.15
+
+[sub_resource type="CylinderMesh" id="m1"]
+material = SubResource("navy")
+top_radius = 0.03
+bottom_radius = 0.05
+height = 0.32
+radial_segments = 40
+rings = 1
+
+[sub_resource type="BoxMesh" id="m2"]
+material = SubResource("navy")
+size = Vector3(0.045, 0.2, 0.05)
+
+[sub_resource type="CylinderMesh" id="m3"]
+material = SubResource("navy")
+top_radius = 0.06
+bottom_radius = 0.052
+height = 0.39
+radial_segments = 40
+rings = 1
+
+[sub_resource type="TorusMesh" id="m4"]
+material = SubResource("silver")
+inner_radius = 0.046
+outer_radius = 0.066
+rings = 40
+ring_segments = 14
+
+[sub_resource type="TorusMesh" id="m5"]
+material = SubResource("silver")
+inner_radius = 0.042
+outer_radius = 0.062
+rings = 40
+ring_segments = 14
+
+[sub_resource type="CylinderMesh" id="m6"]
+material = SubResource("silver")
+top_radius = 0.032
+bottom_radius = 0.024
+height = 0.86
+radial_segments = 40
+rings = 1
+
+[sub_resource type="TorusMesh" id="m7"]
+material = SubResource("glow")
+inner_radius = 0.0345
+outer_radius = 0.0535
+rings = 40
+ring_segments = 14
+
+[sub_resource type="TorusMesh" id="m8"]
+material = SubResource("silver")
+inner_radius = 0.0333
+outer_radius = 0.0523
+rings = 40
+ring_segments = 14
+
+[sub_resource type="TorusMesh" id="m9"]
+material = SubResource("glow")
+inner_radius = 0.0321
+outer_radius = 0.0511
+rings = 40
+ring_segments = 14
+
+[sub_resource type="TorusMesh" id="m10"]
+material = SubResource("silver")
+inner_radius = 0.0309
+outer_radius = 0.0499
+rings = 40
+ring_segments = 14
+
+[sub_resource type="TorusMesh" id="m11"]
+material = SubResource("glow")
+inner_radius = 0.0297
+outer_radius = 0.0487
+rings = 40
+ring_segments = 14
+
+[sub_resource type="TorusMesh" id="m12"]
+material = SubResource("silver")
+inner_radius = 0.0285
+outer_radius = 0.0475
+rings = 40
+ring_segments = 14
+
+[sub_resource type="TorusMesh" id="m13"]
+material = SubResource("glow")
+inner_radius = 0.0273
+outer_radius = 0.0463
+rings = 40
+ring_segments = 14
+
+[sub_resource type="CylinderMesh" id="m14"]
+material = SubResource("navy")
+top_radius = 0.036
+bottom_radius = 0.034
+height = 0.16
+radial_segments = 40
+rings = 1
+
+[sub_resource type="TorusMesh" id="m15"]
+material = SubResource("silver")
+inner_radius = 0.028
+outer_radius = 0.042
+rings = 40
+ring_segments = 14
+
+[sub_resource type="TorusMesh" id="m16"]
+material = SubResource("silver")
+inner_radius = 0.026
+outer_radius = 0.04
+rings = 40
+ring_segments = 14
+
+[sub_resource type="CylinderMesh" id="m17"]
+material = SubResource("navy")
+top_radius = 0.028
+bottom_radius = 0.046
+height = 0.14
+radial_segments = 40
+rings = 1
+
+[sub_resource type="TorusMesh" id="m18"]
+material = SubResource("silver")
+inner_radius = 0.035
+outer_radius = 0.053
+rings = 40
+ring_segments = 14
+
+[sub_resource type="CylinderMesh" id="m19"]
+material = SubResource("black")
+top_radius = 0.034
+bottom_radius = 0.034
+height = 0.008
+radial_segments = 40
+rings = 1
+
+[sub_resource type="BoxMesh" id="m20"]
+material = SubResource("silver")
+size = Vector3(0.008, 0.05, 0.1)
+
+[sub_resource type="BoxMesh" id="m21"]
+material = SubResource("silver")
+size = Vector3(0.008, 0.05, 0.1)
+
+[sub_resource type="BoxMesh" id="m22"]
+material = SubResource("silver")
+size = Vector3(0.008, 0.05, 0.1)
+
+[sub_resource type="CylinderMesh" id="m23"]
+material = SubResource("black")
+top_radius = 0.028
+bottom_radius = 0.028
+height = 0.26
+radial_segments = 40
+rings = 1
+
+[sub_resource type="CylinderMesh" id="m24"]
+material = SubResource("silver")
+top_radius = 0.028
+bottom_radius = 0.042
+height = 0.07
+radial_segments = 40
+rings = 1
+
+[sub_resource type="CylinderMesh" id="m25"]
+material = SubResource("silver")
+top_radius = 0.036
+bottom_radius = 0.028
+height = 0.04
+radial_segments = 40
+rings = 1
+
+[sub_resource type="CylinderMesh" id="m26"]
+material = SubResource("glow")
+top_radius = 0.034
+bottom_radius = 0.034
+height = 0.006
+radial_segments = 40
+rings = 1
+
+[sub_resource type="CylinderMesh" id="m27"]
+material = SubResource("silver")
+top_radius = 0.018
+bottom_radius = 0.018
+height = 0.03
+radial_segments = 40
+rings = 1
+
+[sub_resource type="CylinderMesh" id="m28"]
+material = SubResource("silver")
+top_radius = 0.018
+bottom_radius = 0.018
+height = 0.03
+radial_segments = 40
+rings = 1
+
+[sub_resource type="CapsuleMesh" id="m29"]
+material = SubResource("ivory")
+radius = 0.042
+height = 0.24
+
+[sub_resource type="TorusMesh" id="m30"]
+material = SubResource("silver")
+inner_radius = 0.045
+outer_radius = 0.058
+
+[sub_resource type="CapsuleMesh" id="m31"]
+material = SubResource("silver")
+radius = 0.008
+height = 0.06
+
+[node name="LongPipe" type="Node3D"]
+
+[node name="Stock1" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, 0.28)
+rotation_degrees = Vector3(90, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("m1")
+
+[node name="Rest2" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.03, 0.45)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("m2")
+
+[node name="Body3" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, -0.065)
+rotation_degrees = Vector3(90, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("m3")
+
+[node name="Ring4" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, 0.13)
+rotation_degrees = Vector3(90, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("m4")
+
+[node name="Ring5" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, -0.26)
+rotation_degrees = Vector3(90, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("m5")
+
+[node name="Barrel6" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, -0.69)
+rotation_degrees = Vector3(90, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("m6")
+
+[node name="Ring7" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, -0.34)
+rotation_degrees = Vector3(90, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("m7")
+
+[node name="Ring8" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, -0.385)
+rotation_degrees = Vector3(90, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("m8")
+
+[node name="Ring9" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, -0.43000000000000005)
+rotation_degrees = Vector3(90, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("m9")
+
+[node name="Ring10" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, -0.47500000000000003)
+rotation_degrees = Vector3(90, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("m10")
+
+[node name="Ring11" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, -0.52)
+rotation_degrees = Vector3(90, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("m11")
+
+[node name="Ring12" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, -0.565)
+rotation_degrees = Vector3(90, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("m12")
+
+[node name="Ring13" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, -0.6100000000000001)
+rotation_degrees = Vector3(90, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("m13")
+
+[node name="Sleeve14" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, -0.76)
+rotation_degrees = Vector3(90, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("m14")
+
+[node name="Ring15" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, -0.68)
+rotation_degrees = Vector3(90, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("m15")
+
+[node name="Ring16" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, -0.84)
+rotation_degrees = Vector3(90, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("m16")
+
+[node name="Tip17" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, -1.13)
+rotation_degrees = Vector3(90, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("m17")
+
+[node name="Ring18" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, -1.2)
+rotation_degrees = Vector3(90, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("m18")
+
+[node name="Hole19" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, -1.199)
+rotation_degrees = Vector3(90, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("m19")
+
+[node name="Fin20" type="MeshInstance3D" parent="."]
+position = Vector3(0.0, 0.05, -1.11)
+rotation_degrees = Vector3(0, 0, 0.0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("m20")
+
+[node name="Fin21" type="MeshInstance3D" parent="."]
+position = Vector3(-0.0433, -0.025, -1.11)
+rotation_degrees = Vector3(0, 0, 120.0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("m21")
+
+[node name="Fin22" type="MeshInstance3D" parent="."]
+position = Vector3(0.0433, -0.025, -1.11)
+rotation_degrees = Vector3(0, 0, 240.0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("m22")
+
+[node name="Scope23" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.125, -0.07)
+rotation_degrees = Vector3(90, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("m23")
+
+[node name="ScopeEnd24" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.125, -0.235)
+rotation_degrees = Vector3(90, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("m24")
+
+[node name="ScopeEye25" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.125, 0.08)
+rotation_degrees = Vector3(90, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("m25")
+
+[node name="CoreLens26" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.125, -0.271)
+rotation_degrees = Vector3(90, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("m26")
+
+[node name="Mount27" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.08, 0.01)
+rotation_degrees = Vector3(90, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("m27")
+
+[node name="Mount28" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.08, -0.15)
+rotation_degrees = Vector3(90, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("m28")
+
+[node name="Grip29" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.13, 0.02)
+rotation_degrees = Vector3(-20, 0, 0)
+scale = Vector3(0.85, 1, 1.15)
+mesh = SubResource("m29")
+
+[node name="Guard30" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.075, -0.08)
+rotation_degrees = Vector3(0, 0, 90)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("m30")
+
+[node name="Trigger31" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.075, -0.075)
+rotation_degrees = Vector3(15, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("m31")

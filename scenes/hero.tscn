@@ -1,6 +1,9 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/hero.gd" id="script"]
+[ext_resource type="PackedScene" path="res://scenes/guns/classic.tscn" id="Classic"]
+[ext_resource type="PackedScene" path="res://scenes/guns/long_pipe.tscn" id="LongPipe"]
+[ext_resource type="PackedScene" path="res://scenes/guns/wide_horn.tscn" id="WideHorn"]
 
 [sub_resource type="StandardMaterial3D" id="coat"]
 albedo_color = Color(0.78, 0.16, 0.13, 1)
@@ -17,11 +20,6 @@ roughness = 0.85
 [sub_resource type="StandardMaterial3D" id="fur"]
 albedo_color = Color(0.95, 0.93, 0.88, 1)
 roughness = 0.85
-
-[sub_resource type="StandardMaterial3D" id="gun"]
-albedo_color = Color(0.2, 0.24, 0.3, 1)
-metallic = 0.6
-roughness = 0.35
 
 [sub_resource type="StandardMaterial3D" id="brass"]
 albedo_color = Color(0.95, 0.66, 0.2, 1)
@@ -97,23 +95,6 @@ height = 0.66
 material = SubResource("dark")
 size = Vector3(0.2, 0.16, 0.34)
 
-[sub_resource type="CapsuleMesh" id="mesh_Tank"]
-material = SubResource("brass")
-radius = 0.1
-height = 0.42
-
-[sub_resource type="CylinderMesh" id="mesh_Barrel"]
-material = SubResource("gun")
-top_radius = 0.06
-bottom_radius = 0.06
-height = 0.75
-
-[sub_resource type="CylinderMesh" id="mesh_Nozzle"]
-material = SubResource("brass")
-top_radius = 0.07
-bottom_radius = 0.17
-height = 0.24
-
 [sub_resource type="SphereShape3D" id="cam_shape"]
 radius = 0.25
 
@@ -136,16 +117,6 @@ roughness = 0.15
 [sub_resource type="StandardMaterial3D" id="eye"]
 albedo_color = Color(0.06, 0.05, 0.06, 1)
 roughness = 0.3
-
-[sub_resource type="StandardMaterial3D" id="steel"]
-albedo_color = Color(0.55, 0.68, 0.78, 1)
-metallic = 0.7
-roughness = 0.3
-
-[sub_resource type="StandardMaterial3D" id="horn"]
-albedo_color = Color(0.72, 0.2, 0.16, 1)
-metallic = 0.3
-roughness = 0.35
 
 [sub_resource type="SphereMesh" id="extra_1"]
 material = SubResource("eye")
@@ -228,51 +199,6 @@ material = SubResource("eye")
 inner_radius = 0.205
 outer_radius = 0.245
 
-[sub_resource type="CapsuleMesh" id="extra_17"]
-material = SubResource("steel")
-radius = 0.075
-height = 0.5
-
-[sub_resource type="CylinderMesh" id="extra_18"]
-material = SubResource("gun")
-top_radius = 0.04
-bottom_radius = 0.055
-height = 1.25
-
-[sub_resource type="CylinderMesh" id="extra_19"]
-material = SubResource("steel")
-top_radius = 0.07
-bottom_radius = 0.07
-height = 0.06
-
-[sub_resource type="CylinderMesh" id="extra_20"]
-material = SubResource("steel")
-top_radius = 0.075
-bottom_radius = 0.075
-height = 0.09
-
-[sub_resource type="SphereMesh" id="extra_21"]
-material = SubResource("gun")
-radius = 0.16
-height = 0.32
-
-[sub_resource type="CylinderMesh" id="extra_22"]
-material = SubResource("gun")
-top_radius = 0.09
-bottom_radius = 0.09
-height = 0.5
-
-[sub_resource type="CylinderMesh" id="extra_23"]
-material = SubResource("horn")
-top_radius = 0.09
-bottom_radius = 0.33
-height = 0.42
-
-[sub_resource type="TorusMesh" id="extra_24"]
-material = SubResource("brass")
-inner_radius = 0.29
-outer_radius = 0.36
-
 [node name="Hero" type="CharacterBody3D"]
 collision_layer = 4
 collision_mask = 3
@@ -352,22 +278,7 @@ mesh = SubResource("mesh_BootRight")
 [node name="Gun" type="Node3D" parent="Model"]
 position = Vector3(0.26, 1.12, -0.45)
 
-[node name="Classic" type="Node3D" parent="Model/Gun"]
-
-[node name="Tank" type="MeshInstance3D" parent="Model/Gun/Classic"]
-position = Vector3(0, 0.11, 0.1)
-rotation_degrees = Vector3(90, 0, 0)
-mesh = SubResource("mesh_Tank")
-
-[node name="Barrel" type="MeshInstance3D" parent="Model/Gun/Classic"]
-position = Vector3(0, 0, -0.2)
-rotation_degrees = Vector3(90, 0, 0)
-mesh = SubResource("mesh_Barrel")
-
-[node name="Nozzle" type="MeshInstance3D" parent="Model/Gun/Classic"]
-position = Vector3(0, 0, -0.66)
-rotation_degrees = Vector3(90, 0, 0)
-mesh = SubResource("mesh_Nozzle")
+[node name="Classic" parent="Model/Gun" instance=ExtResource("Classic")]
 
 [node name="Muzzle" type="Marker3D" parent="Model/Gun"]
 position = Vector3(0, 0, -0.8)
@@ -483,47 +394,9 @@ mesh = SubResource("extra_15")
 position = Vector3(0, 1.74, 0)
 mesh = SubResource("extra_16")
 
-[node name="LongPipe" type="Node3D" parent="Model/Gun"]
+[node name="LongPipe" parent="Model/Gun" instance=ExtResource("LongPipe")]
 visible = false
 
-[node name="Tank" type="MeshInstance3D" parent="Model/Gun/LongPipe"]
-position = Vector3(0, 0.11, 0.08)
-rotation_degrees = Vector3(90, 0, 0)
-mesh = SubResource("extra_17")
-
-[node name="Barrel" type="MeshInstance3D" parent="Model/Gun/LongPipe"]
-position = Vector3(0, 0, -0.42)
-rotation_degrees = Vector3(90, 0, 0)
-mesh = SubResource("extra_18")
-
-[node name="RingBack" type="MeshInstance3D" parent="Model/Gun/LongPipe"]
-position = Vector3(0, 0, -0.45)
-rotation_degrees = Vector3(90, 0, 0)
-mesh = SubResource("extra_19")
-
-[node name="RingFront" type="MeshInstance3D" parent="Model/Gun/LongPipe"]
-position = Vector3(0, 0, -1.03)
-rotation_degrees = Vector3(90, 0, 0)
-mesh = SubResource("extra_20")
-
-[node name="WideHorn" type="Node3D" parent="Model/Gun"]
+[node name="WideHorn" parent="Model/Gun" instance=ExtResource("WideHorn")]
 visible = false
 
-[node name="Tank" type="MeshInstance3D" parent="Model/Gun/WideHorn"]
-position = Vector3(0, 0.1, 0.08)
-mesh = SubResource("extra_21")
-
-[node name="Barrel" type="MeshInstance3D" parent="Model/Gun/WideHorn"]
-position = Vector3(0, 0, -0.12)
-rotation_degrees = Vector3(90, 0, 0)
-mesh = SubResource("extra_22")
-
-[node name="Horn" type="MeshInstance3D" parent="Model/Gun/WideHorn"]
-position = Vector3(0, 0, -0.52)
-rotation_degrees = Vector3(90, 0, 0)
-mesh = SubResource("extra_23")
-
-[node name="Rim" type="MeshInstance3D" parent="Model/Gun/WideHorn"]
-position = Vector3(0, 0, -0.73)
-rotation_degrees = Vector3(90, 0, 0)
-mesh = SubResource("extra_24")

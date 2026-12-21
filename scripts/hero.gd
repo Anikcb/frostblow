@@ -29,6 +29,8 @@ var posing := false:
 ## The chosen gun, one of Choices.GUNS.
 var gun: Dictionary = Choices.GUNS[0]
 
+## The glowing part of the gun. It gets brighter as the gun recharges.
+var _glow: StandardMaterial3D
 var _stride := 0.0
 var _ignore_mouse_until := 0
 
@@ -71,6 +73,9 @@ func hold(new_gun: Dictionary) -> void:
 	gun = new_gun
 	for choice: Dictionary in Choices.GUNS:
 		model.get_node("Gun").get_node(choice.node).visible = choice == gun
+	$Model/Gun/Muzzle.position.z = -gun.length
+	var core: MeshInstance3D = model.get_node("Gun").get_node(gun.node).find_child("Core*")
+	_glow = core.mesh.material
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -115,6 +120,7 @@ func _physics_process(delta: float) -> void:
 		Sounds.play(get_parent(), "recharged", -15.0)
 	if can_play and charge >= 1.0 and Input.is_action_pressed("blow"):
 		blow()
+	_glow.emission_energy_multiplier = lerpf(0.15, 2.8, charge * charge)
 	_animate(delta)
 
 
