@@ -15,6 +15,7 @@ const TREES := 2
 
 var _noise := FastNoiseLite.new()
 var _rng := RandomNumberGenerator.new()
+var _tree_spots: Array[Vector2] = []
 
 
 func _ready() -> void:
@@ -31,6 +32,14 @@ func height_at(x: float, z: float) -> float:
 
 func ground_point(x: float, z: float) -> Vector3:
 	return Vector3(x, height_at(x, z), z)
+
+
+## True when no tree stands within `gap` metres of the spot.
+func is_clear(spot: Vector2, gap: float) -> bool:
+	for tree in _tree_spots:
+		if tree.distance_to(spot) < gap:
+			return false
+	return true
 
 
 func _build_ground() -> void:
@@ -92,19 +101,18 @@ func _plant_trees() -> void:
 		mesh.surface_set_material(0, material)
 		kinds.append(mesh)
 
-	var planted: Array[Vector2] = []
 	var tries := 0
-	while planted.size() < trees_inside and tries < 5000:
+	while _tree_spots.size() < trees_inside and tries < 5000:
 		tries += 1
 		var spot := Vector2.from_angle(_rng.randf() * TAU) * play_radius * sqrt(_rng.randf())
 		# Keep the starting place open, and leave room to run between trees.
-		if spot.length() < 7.0 or planted.any(func(p: Vector2) -> bool: return p.distance_to(spot) < 4.2):
+		if spot.length() < 7.0 or not is_clear(spot, 4.2):
 			continue
-		planted.append(spot)
+		_tree_spots.append(spot)
 	for i in trees_around_edge:
-		planted.append(Vector2.from_angle(_rng.randf() * TAU) * _rng.randf_range(play_radius + 1.5, play_radius + 28.0))
+		_tree_spots.append(Vector2.from_angle(_rng.randf() * TAU) * _rng.randf_range(play_radius + 1.5, play_radius + 28.0))
 
-	for spot in planted:
+	for spot in _tree_spots:
 		var tree := StaticBody3D.new()
 		tree.collision_layer = TREES
 		tree.collision_mask = 0

@@ -1,0 +1,190 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/snowman.gd" id="script"]
+
+[sub_resource type="StandardMaterial3D" id="snow"]
+albedo_color = Color(0.9, 0.94, 1.0, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="coal"]
+albedo_color = Color(0.05, 0.05, 0.07, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="carrot"]
+albedo_color = Color(0.98, 0.42, 0.08, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="stick"]
+albedo_color = Color(0.24, 0.16, 0.11, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="scarf"]
+albedo_color = Color(0.1, 0.38, 0.62, 1)
+roughness = 0.9
+
+[sub_resource type="CapsuleShape3D" id="body_shape"]
+radius = 0.55
+height = 1.9
+
+[sub_resource type="SphereMesh" id="mesh_Bottom"]
+material = SubResource("snow")
+radius = 0.62
+height = 1.24
+
+[sub_resource type="SphereMesh" id="mesh_Middle"]
+material = SubResource("snow")
+radius = 0.46
+height = 0.92
+
+[sub_resource type="SphereMesh" id="mesh_Head"]
+material = SubResource("snow")
+radius = 0.32
+height = 0.64
+
+[sub_resource type="TorusMesh" id="mesh_Scarf"]
+material = SubResource("scarf")
+inner_radius = 0.2
+outer_radius = 0.36
+
+[sub_resource type="BoxMesh" id="mesh_ScarfEnd"]
+material = SubResource("scarf")
+size = Vector3(0.13, 0.42, 0.05)
+
+[sub_resource type="SphereMesh" id="mesh_EyeLeft"]
+material = SubResource("coal")
+radius = 0.05
+height = 0.1
+
+[sub_resource type="SphereMesh" id="mesh_EyeRight"]
+material = SubResource("coal")
+radius = 0.05
+height = 0.1
+
+[sub_resource type="BoxMesh" id="mesh_BrowLeft"]
+material = SubResource("coal")
+size = Vector3(0.15, 0.035, 0.04)
+
+[sub_resource type="BoxMesh" id="mesh_BrowRight"]
+material = SubResource("coal")
+size = Vector3(0.15, 0.035, 0.04)
+
+[sub_resource type="CylinderMesh" id="mesh_Nose"]
+material = SubResource("carrot")
+top_radius = 0.0
+bottom_radius = 0.055
+height = 0.36
+
+[sub_resource type="SphereMesh" id="mesh_ButtonTop"]
+material = SubResource("coal")
+radius = 0.045
+height = 0.09
+
+[sub_resource type="SphereMesh" id="mesh_ButtonLow"]
+material = SubResource("coal")
+radius = 0.045
+height = 0.09
+
+[sub_resource type="CylinderMesh" id="mesh_Brim"]
+material = SubResource("coal")
+top_radius = 0.36
+bottom_radius = 0.36
+height = 0.04
+
+[sub_resource type="CylinderMesh" id="mesh_Hat"]
+material = SubResource("coal")
+top_radius = 0.23
+bottom_radius = 0.22
+height = 0.36
+
+[sub_resource type="CylinderMesh" id="mesh_ArmLeft"]
+material = SubResource("stick")
+top_radius = 0.02
+bottom_radius = 0.035
+height = 0.8
+
+[sub_resource type="CylinderMesh" id="mesh_ArmRight"]
+material = SubResource("stick")
+top_radius = 0.02
+bottom_radius = 0.035
+height = 0.8
+
+[node name="Snowman" type="CharacterBody3D"]
+collision_layer = 8
+collision_mask = 11
+script = ExtResource("script")
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.95, 0)
+shape = SubResource("body_shape")
+
+[node name="Model" type="Node3D" parent="."]
+
+[node name="Bottom" type="MeshInstance3D" parent="Model"]
+position = Vector3(0, 0.5, 0)
+mesh = SubResource("mesh_Bottom")
+
+[node name="Middle" type="MeshInstance3D" parent="Model"]
+position = Vector3(0, 1.24, 0)
+mesh = SubResource("mesh_Middle")
+
+[node name="Head" type="MeshInstance3D" parent="Model"]
+position = Vector3(0, 1.84, 0)
+mesh = SubResource("mesh_Head")
+
+[node name="Scarf" type="MeshInstance3D" parent="Model"]
+position = Vector3(0, 1.6, 0)
+mesh = SubResource("mesh_Scarf")
+
+[node name="ScarfEnd" type="MeshInstance3D" parent="Model"]
+position = Vector3(0.16, 1.4, -0.43)
+rotation_degrees = Vector3(12, 0, 8)
+mesh = SubResource("mesh_ScarfEnd")
+
+[node name="EyeLeft" type="MeshInstance3D" parent="Model"]
+position = Vector3(-0.12, 1.92, -0.28)
+mesh = SubResource("mesh_EyeLeft")
+
+[node name="EyeRight" type="MeshInstance3D" parent="Model"]
+position = Vector3(0.12, 1.92, -0.28)
+mesh = SubResource("mesh_EyeRight")
+
+[node name="BrowLeft" type="MeshInstance3D" parent="Model"]
+position = Vector3(-0.12, 2.0, -0.28)
+rotation_degrees = Vector3(0, 0, -24)
+mesh = SubResource("mesh_BrowLeft")
+
+[node name="BrowRight" type="MeshInstance3D" parent="Model"]
+position = Vector3(0.12, 2.0, -0.28)
+rotation_degrees = Vector3(0, 0, 24)
+mesh = SubResource("mesh_BrowRight")
+
+[node name="Nose" type="MeshInstance3D" parent="Model"]
+position = Vector3(0, 1.83, -0.47)
+rotation_degrees = Vector3(-90, 0, 0)
+mesh = SubResource("mesh_Nose")
+
+[node name="ButtonTop" type="MeshInstance3D" parent="Model"]
+position = Vector3(0, 1.36, -0.45)
+mesh = SubResource("mesh_ButtonTop")
+
+[node name="ButtonLow" type="MeshInstance3D" parent="Model"]
+position = Vector3(0, 1.18, -0.46)
+mesh = SubResource("mesh_ButtonLow")
+
+[node name="Brim" type="MeshInstance3D" parent="Model"]
+position = Vector3(0, 2.09, 0)
+mesh = SubResource("mesh_Brim")
+
+[node name="Hat" type="MeshInstance3D" parent="Model"]
+position = Vector3(0, 2.28, 0)
+mesh = SubResource("mesh_Hat")
+
+[node name="ArmLeft" type="MeshInstance3D" parent="Model"]
+position = Vector3(-0.55, 1.42, -0.3)
+rotation_degrees = Vector3(-62, 0, 38)
+mesh = SubResource("mesh_ArmLeft")
+
+[node name="ArmRight" type="MeshInstance3D" parent="Model"]
+position = Vector3(0.55, 1.42, -0.3)
+rotation_degrees = Vector3(-62, 0, -38)
+mesh = SubResource("mesh_ArmRight")

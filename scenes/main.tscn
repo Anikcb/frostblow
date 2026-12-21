@@ -60,6 +60,8 @@ script = ExtResource("world")
 
 [node name="Hero" parent="." instance=ExtResource("hero")]
 
+[node name="Snowmen" type="Node3D" parent="."]
+
 [node name="Snowfall" type="CPUParticles3D" parent="." node_paths=PackedStringArray("follow")]
 amount = 900
 lifetime = 7.0
