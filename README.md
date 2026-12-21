@@ -4,6 +4,22 @@ A simple 3D survival game made in [Godot](https://godotengine.org). You are alon
 
 ![The hero blowing away a snowman in the snowy forest](docs/screenshot.png)
 
+## Download and play
+
+[![Total downloads](https://img.shields.io/github/downloads/Anikcb/frostblow/total?label=downloads&color=3aa0e8)](https://github.com/Anikcb/frostblow/releases)
+
+| System | Download | How to install |
+|---|---|---|
+| Windows (64-bit) | [Frostblow-Windows.zip](https://github.com/Anikcb/frostblow/releases/latest/download/Frostblow-Windows.zip) | Unzip it and double-click `Frostblow.exe` |
+| Mac (macOS 11 or newer) | [Frostblow-Mac.dmg](https://github.com/Anikcb/frostblow/releases/latest/download/Frostblow-Mac.dmg) | Open it and drag Frostblow to Applications |
+
+You do not need Godot to play. The app is not signed with a paid certificate, so the first time you open it your computer shows a warning:
+
+- **Windows:** click **More info**, then **Run anyway**.
+- **Mac:** try to open Frostblow once, then go to **System Settings > Privacy & Security** and click **Open Anyway**.
+
+The Windows version has not been tested on a real PC yet. If something does not work, please [open an issue](https://github.com/Anikcb/frostblow/issues).
+
 ## Choose your hero and gun
 
 Before you play, pick one of four people (Mika, Bruno, Suri or Leo) and one of three blow guns. The hero stands on a rotating stage, and you can drag to turn the view by hand. The people only look different, but each gun blows differently and has its own sound.
@@ -33,13 +49,15 @@ You can change both after you freeze or clear a level.
 | Ultimate | Q or right-click |
 | Pause and free the pointer | P or Esc |
 
-## Run the game
+## Run it from the source code
 
 You need Godot 4.8 or newer.
 
 1. Download or clone this repository.
 2. Open Godot, choose **Import**, and select `project.godot`.
 3. Press **F5** (**Cmd+B** on a Mac) to play.
+
+To build the download files yourself on a Mac, install the export templates in Godot and run `zsh tools/build_downloads.sh`.
 
 ## Tech stack
 
