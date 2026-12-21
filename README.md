@@ -41,9 +41,48 @@ You need Godot 4.8 or newer.
 2. Open Godot, choose **Import**, and select `project.godot`.
 3. Press **F5** (**Cmd+B** on a Mac) to play.
 
+## Tech stack
+
+| Part | Used for |
+|---|---|
+| [Godot 4.8](https://godotengine.org) | The game engine: 3D graphics, physics, sound, particles and menus |
+| GDScript | All the game code, in 12 small scripts |
+| Godot shading language | Two shaders: snow on the branches, and frost on the screen edges |
+| Python 3 | Creates the sound effects, using only the standard library |
+| Git and GitHub | Version history, with a commit for each feature or fix |
+
+The game uses Godot's Forward+ renderer. It has no plugins, and no downloaded models, textures or sounds.
+
+## How it was built
+
+Almost everything you see and hear is made from simple shapes, math or code:
+
+- **Forest:** the hills come from a noise function. Each tree starts as a trunk that keeps splitting into smaller branches, which gives 7 tree shapes that are placed at random. A shader puts snow on every surface that faces the sky.
+- **Heroes, snowmen and guns:** they are put together from spheres, cylinders, capsules, boxes and rings. All four heroes share one body, with different colors, hats and extras.
+- **Snowmen:** they rise from the snow 12 to 26 metres away and walk straight at the hero. When a tree or another snowman blocks the way, they step to the side.
+- **Blow gun:** each shot is a moving ring of wind. It stops at the first snowman, tree or bit of ground it meets. Speed, reach and width are different for each gun.
+- **Ultimate Blow Gun:** a wall of wind grows out from the hero and blows away every snowman it passes.
+- **Levels:** each level makes the snowmen faster, more frequent and more numerous, up to a limit so that high levels can still be won.
+- **Sounds:** a Python script builds every sound from noise and pure tones, then adds a soft echo to the gun shots. Snowman sounds come from the snowman's direction.
+
+### Project layout
+
+| Path | What is inside |
+|---|---|
+| `scenes/` | The main scene, hero, snowman, guns and selection stage |
+| `scripts/game.gd` | The rules: levels, timer, winning and freezing |
+| `scripts/world.gd` | The ground and the trees |
+| `scripts/hero.gd`, `scripts/snowman.gd` | How the hero and the snowmen move and act |
+| `scripts/gust.gd`, `scripts/shockwave.gd` | The normal shot and the ultimate blast |
+| `scripts/choices.gd` | The list of heroes and guns |
+| `scripts/hud.gd` | The timer, menus, messages and selection screen |
+| `scripts/controls.gd` | All keys and mouse buttons |
+| `shaders/` | Snow on the trees and frost on the screen |
+| `sounds/`, `tools/make_sounds.py` | The sound files and the script that creates them |
+
 ## Change the game
 
 - **Difficulty:** open `scenes/main.tscn` and click **Main**. Level times, recharge time, and snowman speed and numbers are in the Inspector.
 - **Heroes and guns:** edit the lists in `scripts/choices.gd`. The 3D shapes are in `scenes/hero.tscn` and `scenes/guns`.
-- **Forest:** click **World** in the same scene to change the number of trees, the hills or the forest layout.
+- **Forest:** open `scenes/main.tscn` and click **World** to change the number of trees, the hills or the forest layout.
 - **Sounds:** replace a file in `sounds`, or edit `tools/make_sounds.py` and run `python3 tools/make_sounds.py`.
