@@ -34,6 +34,8 @@ var posing := false:
 ## The chosen gun, one of Choices.GUNS.
 var gun: Dictionary = Choices.GUNS[0]
 
+var _santa: Santa
+var _santas := {}
 ## The glowing part of the gun. It gets brighter as the gun recharges.
 var _glow: StandardMaterial3D
 var _stride := 0.0
@@ -50,27 +52,22 @@ func _ready() -> void:
 	hold(gun)
 
 
-## Dresses the model as one of Choices.HEROES.
+## Dresses the model as one of Choices.HEROES. Each Santa is built once and kept.
 func wear(who: Dictionary) -> void:
-	model.scale = Vector3(who.width, 1.0, who.width)
-	for hat in $Model/Hats.get_children():
-		hat.visible = hat.name == who.hat
-	for extra in $Model/Extras.get_children():
-		extra.visible = extra.name == who.extra
-	_paint(["Coat", "ArmLeft", "ArmRight"], who.coat)
-	_paint(["Hats/Pom/Shell", "Hats/Beanie/Shell", "Hats/Beanie/Fold", "Hats/EarFlaps/Shell", "Hats/Hood/Shell"], who.hat_color)
-	_paint(["Scarf"], who.scarf)
-	_paint(["Head", "Nose"], who.skin)
-	_paint(["Hair", "Extras/Beard/Hairs"], who.hair)
-	_paint(["LegLeft/TrouserLeft", "LegRight/TrouserRight"], who.trousers)
+	if not _santas.has(who.style):
+		_santas[who.style] = Santa.make(who.style)
+	if _santa == _santas[who.style]:
+		return
+	if _santa:
+		model.remove_child(_santa)
+	_santa = _santas[who.style]
+	model.add_child(_santa)
 
 
-func _paint(parts: Array, color: Color) -> void:
-	var cloth := StandardMaterial3D.new()
-	cloth.albedo_color = color
-	cloth.roughness = 0.85
-	for part: String in parts:
-		model.get_node(part).material_override = cloth
+func _exit_tree() -> void:
+	for santa: Santa in _santas.values():
+		if not santa.is_inside_tree():
+			santa.queue_free()
 
 
 ## Puts one of Choices.GUNS in the hero's hands.
@@ -151,7 +148,7 @@ func freeze() -> void:
 
 func _set_ice(frozen: bool) -> void:
 	$Ice.visible = frozen
-	for part: MeshInstance3D in model.find_children("*", "MeshInstance3D"):
+	for part: GeometryInstance3D in model.find_children("*", "GeometryInstance3D", true, false):
 		part.material_overlay = FROST_SKIN if frozen else null
 
 
@@ -168,8 +165,8 @@ func blow() -> void:
 	var muzzle: Vector3 = $Model/Gun/Muzzle.global_position
 	Gust.shoot(get_parent(), muzzle, _aim_point() - muzzle, gun)
 	var held: Node3D = $Model/Gun
-	held.position.z = -0.25
-	create_tween().tween_property(held, "position:z", -0.45, 0.25)
+	held.position.z = -0.3
+	create_tween().tween_property(held, "position:z", -0.5, 0.25)
 
 
 func _aim_point() -> Vector3:
@@ -190,8 +187,8 @@ func _animate(delta: float) -> void:
 	if floori(_stride / PI) > steps:
 		Sounds.play(get_parent(), "snow_step", -17.0, 0.15)
 	var swing := sin(_stride) * 0.7 * speed
-	$Model/LegLeft.rotation.x = swing
-	$Model/LegRight.rotation.x = -swing
+	_santa.get_node("LegLeft").rotation.x = swing
+	_santa.get_node("LegRight").rotation.x = -swing
 	model.position.y = absf(sin(_stride)) * 0.05 * speed
 	if posing:
 		model.position.y = STAGE_HEIGHT
