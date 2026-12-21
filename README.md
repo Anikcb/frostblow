@@ -20,6 +20,11 @@ You do not need Godot to play. The app is not signed with a paid certificate, so
 
 The Windows version has not been tested on a real PC yet. If something does not work, please [open an issue](https://github.com/Anikcb/frostblow/issues).
 
+### What's new in 1.1.0
+
+- Four new heroes: Neon Nick, Silver Klaus, King Noel and Forest Nils, with fluffy fur, velvet coats and shiny details
+- A new selection screen with picture cards for every Santa and gun
+
 ## Choose your hero and gun
 
 Before you play, pick one of four Santas on the left and one of three blow guns on the right. Click a card, or use A / D for the Santa and W / S for the gun. Your Santa stands on a rotating stage, and you can drag to turn it by hand. The Santas only look different, but each gun blows differently and has its own sound.
