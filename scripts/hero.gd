@@ -20,11 +20,16 @@ var play_radius := 60.0
 ## How full the blow gun is, from 0 (empty) to 1 (ready).
 var charge := 0.0
 
-## True on the selection screen, where the hero turns slowly to show off.
+const STAGE_HEIGHT := 0.22
+## Seconds for one full turn on the selection screen.
+const TURN_SECONDS := 9.0
+
+## True on the selection screen, where the hero stands on a stage and turns
+## all the way around. Dragging with the mouse turns the hero by hand.
 var posing := false:
 	set(on):
 		posing = on
-		model.rotation.y = 0.0
+		model.rotation.y = 0.5 if on else 0.0
 
 ## The chosen gun, one of Choices.GUNS.
 var gun: Dictionary = Choices.GUNS[0]
@@ -81,6 +86,8 @@ func hold(new_gun: Dictionary) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if Time.get_ticks_msec() < _ignore_mouse_until:
 		return
+	if posing and event is InputEventMouseMotion and event.button_mask & MOUSE_BUTTON_MASK_LEFT:
+		model.rotation.y += event.relative.x * 0.01
 	if can_play and event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		look(-event.relative.x * mouse_sensitivity, -event.relative.y * mouse_sensitivity)
 
@@ -185,6 +192,8 @@ func _animate(delta: float) -> void:
 	var swing := sin(_stride) * 0.7 * speed
 	$Model/LegLeft.rotation.x = swing
 	$Model/LegRight.rotation.x = -swing
-	if posing:
-		model.rotation.y = 0.5 + 0.45 * sin(Time.get_ticks_msec() * 0.0009)
 	model.position.y = absf(sin(_stride)) * 0.05 * speed
+	if posing:
+		model.position.y = STAGE_HEIGHT
+		if not Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+			model.rotation.y += delta * TAU / TURN_SECONDS

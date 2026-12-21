@@ -127,8 +127,11 @@ func _open_chooser() -> void:
 	# Turn the hero to the sun and look at the face.
 	hero.rotation.y = PI
 	hero.posing = true
-	choose_camera.position = hero.position + Vector3(0, 1.5, 4.7)
-	choose_camera.look_at(hero.position + Vector3(0, 0.36, 0))
+	var ground := world.ground_point(0, 0)
+	$Stage.position = ground + Vector3.UP * Hero.STAGE_HEIGHT
+	$Stage.show()
+	choose_camera.position = ground + Vector3(0, 1.75, 4.9)
+	choose_camera.look_at(ground + Vector3(0, 0.5, 0))
 	choose_camera.make_current()
 	_choose(0, 0)
 
@@ -168,6 +171,7 @@ func start_level() -> void:
 	_reset_level()
 	state = State.PLAYING
 	hero.posing = false
+	$Stage.hide()
 	hero.camera.make_current()
 	hero.can_play = true
 	hero.capture_mouse()

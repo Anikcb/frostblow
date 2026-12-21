@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://scripts/world.gd" id="world"]
 [ext_resource type="Script" path="res://scripts/game.gd" id="game"]
 [ext_resource type="Script" path="res://scripts/hud.gd" id="hud"]
+[ext_resource type="PackedScene" path="res://scenes/stage.tscn" id="stage"]
 [ext_resource type="Script" path="res://scripts/snowfall.gd" id="snowfall"]
 [ext_resource type="PackedScene" path="res://scenes/hero.tscn" id="hero"]
 
@@ -90,3 +91,6 @@ script = ExtResource("hud")
 [node name="ChooseCamera" type="Camera3D" parent="."]
 fov = 45.0
 far = 200.0
+
+[node name="Stage" parent="." instance=ExtResource("stage")]
+visible = false

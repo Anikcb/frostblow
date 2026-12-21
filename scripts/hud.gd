@@ -131,7 +131,10 @@ func _build_chooser() -> void:
 	var columns := HBoxContainer.new()
 	columns.add_theme_constant_override("separation", 40)
 	rows.add_child(columns)
-	columns.add_child(_make_picker("Hero", hero_step, [_hero_name, _hero_about]))
+	var drag_hint := Label.new()
+	drag_hint.text = "Drag the hero to turn"
+	drag_hint.modulate.a = 0.65
+	columns.add_child(_make_picker("Hero", hero_step, [_hero_name, _hero_about, drag_hint]))
 	columns.add_child(_make_picker("Blow gun", gun_step, [_gun_name, _gun_about, _gun_stats]))
 	var play := Button.new()
 	play.text = "Play"

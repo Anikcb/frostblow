@@ -1,0 +1,47 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="ice"]
+albedo_color = Color(0.2, 0.36, 0.55, 1)
+metallic = 0.3
+roughness = 0.15
+
+[sub_resource type="StandardMaterial3D" id="snow"]
+albedo_color = Color(0.9, 0.94, 1, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="gold"]
+albedo_color = Color(0.96, 0.7, 0.3, 1)
+metallic = 0.85
+roughness = 0.2
+
+[sub_resource type="CylinderMesh" id="base"]
+material = SubResource("ice")
+top_radius = 0.98
+bottom_radius = 1.08
+height = 0.6
+
+[sub_resource type="CylinderMesh" id="top"]
+material = SubResource("snow")
+top_radius = 0.9
+bottom_radius = 0.95
+height = 0.04
+
+[sub_resource type="TorusMesh" id="trim"]
+material = SubResource("gold")
+inner_radius = 0.94
+outer_radius = 1.0
+rings = 96
+
+[node name="Stage" type="Node3D"]
+
+[node name="Base" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.34, 0)
+mesh = SubResource("base")
+
+[node name="Top" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.02, 0)
+mesh = SubResource("top")
+
+[node name="Trim" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.03, 0)
+mesh = SubResource("trim")
