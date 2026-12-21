@@ -52,12 +52,14 @@ func _ready() -> void:
 	hero.play_radius = world.play_radius
 	_reset_level()
 	hero.can_play = false
+	hud.continue_pressed.connect(_continue)
+	hud.quit_pressed.connect(get_tree().quit)
 	hud.show_message(
 		"Snowmen Survival",
 		"Do not let a snowman touch you, or you will freeze.\nStay alive until the timer ends to get the Ultimate Blow Gun.\n\n"
 		+ "Move:  W A S D     Look:  mouse or left / right arrows\n"
-		+ "Blow:  left click or Space     Ultimate:  Q or right-click\nPause:  Esc",
-		"Click or press Enter to start"
+		+ "Blow:  left click or Space     Ultimate:  Q or right-click\nPause and free the pointer:  Esc",
+		"Start"
 	)
 
 
@@ -68,19 +70,21 @@ func _notification(what: int) -> void:
 
 ## Runs even while paused, so the player can continue again.
 func _input(event: InputEvent) -> void:
-	var wants_start: bool = event.is_action_pressed("start") or (event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT)
-	if get_tree().paused:
-		if wants_start or event.is_action_pressed("pause"):
-			get_tree().paused = false
-			hud.hide_message()
-			hero.capture_mouse()
-			get_viewport().set_input_as_handled()
-		return
-	if event.is_action_pressed("pause"):
+	if event.is_action_pressed("start"):
+		_continue()
+	elif event.is_action_pressed("pause"):
 		_pause()
-	elif event.is_action_pressed("ultimate") and has_ultimate:
+	elif event.is_action_pressed("ultimate") and has_ultimate and not get_tree().paused:
 		use_ultimate()
-	elif wants_start and Time.get_ticks_msec() > _ignore_start_until:
+
+
+## The main button of whichever message is showing, or the Enter key.
+func _continue() -> void:
+	if get_tree().paused:
+		get_tree().paused = false
+		hud.hide_message()
+		hero.capture_mouse()
+	elif Time.get_ticks_msec() > _ignore_start_until:
 		match state:
 			State.CLEARED:
 				level += 1
@@ -90,11 +94,11 @@ func _input(event: InputEvent) -> void:
 
 
 func _pause() -> void:
-	if state != State.PLAYING or get_tree().paused:
+	if get_tree().paused or not (state == State.PLAYING or state == State.ULTIMATE):
 		return
 	get_tree().paused = true
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	hud.show_message("Paused", "The snowmen are waiting.", "Click or press Enter to continue")
+	hud.show_message("Paused", "The snowmen are waiting.", "Resume")
 
 
 func _reset_level() -> void:
@@ -175,6 +179,7 @@ func use_ultimate() -> void:
 	state = State.ULTIMATE
 	hero.show_ultimate_gun(false)
 	var wave := Shockwave.new()
+	wave.process_mode = PROCESS_MODE_PAUSABLE
 	wave.position = hero.global_position
 	add_child(wave)
 	await wave.finished
@@ -183,7 +188,7 @@ func use_ultimate() -> void:
 	hud.show_message(
 		"Level %d cleared!" % level,
 		"You blew away %d snowmen.\n\nLevel %d is harder: more snowmen, and they are faster." % [blown, next],
-		"Click or press Enter for level %d" % next,
+		"Play level %d" % next,
 		Hud.GOLD
 	)
 
@@ -200,7 +205,7 @@ func _on_hero_touched() -> void:
 	hud.show_message(
 		"You froze!",
 		"A snowman touched you on level %d.\nYou blew away %d snowmen and had %d seconds left." % [level, blown, ceili(time_left)],
-		"Click or press Enter to try again",
+		"Try again",
 		Hud.ICE
 	)
 
@@ -209,6 +214,8 @@ func _end_level(new_state: State) -> void:
 	state = new_state
 	has_ultimate = false
 	hero.can_play = false
+	# Always give the pointer back when the player is not playing.
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	for snowman: Snowman in get_tree().get_nodes_in_group("snowmen"):
 		snowman.set_physics_process(false)
 	# A short wait, so a late shot does not skip the message.

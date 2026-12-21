@@ -2,6 +2,9 @@ class_name Hud
 extends CanvasLayer
 ## Everything drawn on top of the 3D world: timer, gun bar, frost and messages.
 
+signal continue_pressed
+signal quit_pressed
+
 const DARK := Color(0.07, 0.12, 0.2)
 const GOLD := Color(1.0, 0.76, 0.3)
 const ICE := Color(0.32, 0.7, 1.0)
@@ -19,7 +22,8 @@ var _playing := Control.new()
 var _panel := PanelContainer.new()
 var _title := Label.new()
 var _text := Label.new()
-var _button := Label.new()
+var _button := Button.new()
+var _quit := Button.new()
 
 
 func _ready() -> void:
@@ -80,11 +84,31 @@ func _build_panel() -> void:
 	_panel.add_child(lines)
 	_style(_title, 50, HORIZONTAL_ALIGNMENT_CENTER)
 	_style(_text, 22, HORIZONTAL_ALIGNMENT_CENTER)
-	_style(_button, 24, HORIZONTAL_ALIGNMENT_CENTER)
-	_button.add_theme_color_override("font_color", GOLD)
-	for label: Label in [_title, _text, _button]:
+	for label: Label in [_title, _text]:
 		label.add_theme_constant_override("outline_size", 0)
 		lines.add_child(label)
+	_style_button(_button, GOLD, DARK)
+	_button.pressed.connect(continue_pressed.emit)
+	lines.add_child(_button)
+	_quit.text = "Quit game"
+	_style_button(_quit, Color(1, 1, 1, 0.14), Color.WHITE)
+	_quit.pressed.connect(quit_pressed.emit)
+	lines.add_child(_quit)
+
+
+func _style_button(button: Button, color: Color, text_color: Color) -> void:
+	button.focus_mode = Control.FOCUS_NONE
+	button.custom_minimum_size = Vector2(300, 52)
+	button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	button.add_theme_font_size_override("font_size", 24)
+	for look: String in ["normal", "hover", "pressed"]:
+		var box := StyleBoxFlat.new()
+		box.bg_color = color.lightened(0.25) if look == "hover" else color
+		box.set_corner_radius_all(12)
+		button.add_theme_stylebox_override(look, box)
+	for look: String in ["font_color", "font_hover_color", "font_pressed_color"]:
+		button.add_theme_color_override(look, text_color)
 
 
 func _style(label: Label, size: int, align: HorizontalAlignment) -> void:
