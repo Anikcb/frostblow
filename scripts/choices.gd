@@ -31,9 +31,9 @@ const HEROES: Array[Dictionary] = [
 
 ## "speed" is in metres per second, "reach" in metres, and "size" is how close
 ## the wind must pass to blow a snowman away. "node" is under Model/Gun in hero.tscn,
-## "length" is how far the front end is from the hand.
+## "length" is how far the front end is from the hand, and "sound" is in sounds.gd.
 const GUNS: Array[Dictionary] = [
-	{"name": "Classic", "about": "Good at everything", "node": "Classic", "length": 0.88, "speed": 34.0, "reach": 42.0, "size": 1.25},
-	{"name": "Long Pipe", "about": "Very fast and far, but you must aim well", "node": "LongPipe", "length": 1.24, "speed": 62.0, "reach": 65.0, "size": 0.85},
-	{"name": "Wide Horn", "about": "Hard to miss, but only works up close", "node": "WideHorn", "length": 0.82, "speed": 26.0, "reach": 15.0, "size": 2.1},
+	{"name": "Classic", "about": "Good at everything", "node": "Classic", "sound": "blow_classic", "length": 0.88, "speed": 34.0, "reach": 42.0, "size": 1.25},
+	{"name": "Long Pipe", "about": "Very fast and far, but you must aim well", "node": "LongPipe", "sound": "blow_long_pipe", "length": 1.24, "speed": 62.0, "reach": 65.0, "size": 0.85},
+	{"name": "Wide Horn", "about": "Hard to miss, but only works up close", "node": "WideHorn", "sound": "blow_wide_horn", "length": 0.82, "speed": 26.0, "reach": 15.0, "size": 2.1},
 ]

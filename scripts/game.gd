@@ -142,8 +142,11 @@ func _choose(hero_step: int, gun_step: int) -> void:
 	hero.wear(Choices.HEROES[_hero_choice])
 	hero.hold(Choices.GUNS[_gun_choice])
 	hud.show_chooser(Choices.HEROES[_hero_choice], Choices.GUNS[_gun_choice])
-	if hero_step != 0 or gun_step != 0:
+	if hero_step != 0:
 		Sounds.play(self, "recharged", -18.0)
+	elif gun_step != 0:
+		# Let the player hear the gun before choosing it.
+		Sounds.play(self, Choices.GUNS[_gun_choice].sound, -9.0)
 
 
 func _pause() -> void:

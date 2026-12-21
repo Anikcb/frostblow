@@ -164,7 +164,7 @@ func show_ultimate_gun(on: bool) -> void:
 ## Shoots one gust at whatever is under the crosshair.
 func blow() -> void:
 	charge = 0.0
-	Sounds.play(get_parent(), "blow", -5.0, 0.06)
+	Sounds.play(get_parent(), gun.sound, -4.0, 0.03)
 	var muzzle: Vector3 = $Model/Gun/Muzzle.global_position
 	Gust.shoot(get_parent(), muzzle, _aim_point() - muzzle, gun)
 	var held: Node3D = $Model/Gun

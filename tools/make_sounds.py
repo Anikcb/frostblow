@@ -80,10 +80,64 @@ def swell(peak, power=1.0):
 BELL = ((1, 1.0), (2, 0.35), (3, 0.15), (4.2, 0.08))
 
 
-def blow():
-    air = filtered_noise(0.45, "band", lambda t: 500 + 1900 * math.sin(math.pi * min(1, t * 1.3 + 0.1)), 0.7, 1)
-    pop = shape(tone(0.12, 130, 30), lambda t: 1 - t)
-    return mix((shape(air, swell(0.12)), 1.0, 0), (pop, 0.6, 0))
+def sweep(seconds, start, end, drop, fade):
+    """A deep punch: a pure tone that falls quickly from `start` to `end` Hz."""
+    out, turn = [], 0.0
+    for i in range(samples(seconds)):
+        t = i / RATE
+        turn += TAU * (end + (start - end) * math.exp(-t * drop)) / RATE
+        out.append(math.sin(turn) * math.exp(-t * fade) * min(1, t / 0.003))
+    return out
+
+
+def room(sound, wet, seconds):
+    """Adds the soft echo of a hall, which makes a short sound feel rich."""
+    dry = sound + [0.0] * samples(seconds)
+    total = [0.0] * len(dry)
+    for delay, keep in ((1557, 0.80), (1617, 0.79), (1491, 0.81), (1422, 0.82)):
+        line, soft = [0.0] * delay, 0.0
+        for i, s in enumerate(dry):
+            back = line[i % delay]
+            soft += 0.35 * (back - soft)  # the echo gets darker as it fades
+            line[i % delay] = s + soft * keep
+            total[i] += back / 4
+    for delay in (225, 556):
+        line = [0.0] * delay
+        for i, s in enumerate(total):
+            back = line[i % delay]
+            line[i % delay] = s + back * 0.5
+            total[i] = back - s * 0.5
+    end = len(dry)
+    return [(d + wet * t) * min(1, (end - i) / samples(0.15)) for i, (d, t) in enumerate(zip(dry, total))]
+
+
+def chord(seconds, notes, fade, harmonics):
+    """Several notes at once, each doubled slightly out of tune for warmth."""
+    return mix(*[(tone(seconds, f * d, fade, harmonics), 0.5, 0.004 * i) for i, f in enumerate(notes) for d in (0.998, 1.002)])
+
+
+WARM = ((1, 1.0), (2, 0.22), (3, 0.06))
+GLASS = ((1, 1.0), (2.76, 0.3), (5.4, 0.1))
+BRASS = ((1, 1.0), (2, 0.7), (3, 0.5), (4, 0.3), (5, 0.16), (6, 0.08))
+
+
+def blow_classic():
+    """A velvet thump with a warm chord."""
+    puff = shape(filtered_noise(0.16, "low", lambda t: 900 - 500 * t, 0.8, 21), swell(0.1))
+    return room(mix((sweep(0.3, 210, 62, 26, 13), 1.0, 0), (chord(0.6, (220, 330, 440), 9, WARM), 0.55, 0.008), (tone(0.6, 1320, 11, GLASS), 0.09, 0.02), (puff, 0.16, 0)), 0.5, 0.45)
+
+
+def blow_long_pipe():
+    """A quick, crisp shot with a glassy ring."""
+    snap = shape(filtered_noise(0.05, "band", lambda t: 2600, 0.8, 22), lambda t: (1 - t) ** 3)
+    return room(mix((sweep(0.16, 1250, 170, 42, 20), 1.0, 0), (chord(0.7, (880, 1319), 8, GLASS), 0.34, 0.012), (sweep(0.18, 150, 75, 25, 20), 0.6, 0), (snap, 0.2, 0)), 0.45, 0.5)
+
+
+def blow_wide_horn():
+    """A deep, proud horn."""
+    horn = shape(chord(0.6, (110, 165, 220), 2.0, BRASS), lambda t: min(1, t / 0.05) * (1 - t) ** 1.6)
+    puff = shape(filtered_noise(0.25, "low", lambda t: 600 - 300 * t, 0.8, 23), swell(0.15))
+    return room(mix((horn, 1.0, 0), (sweep(0.45, 130, 48, 16, 8), 0.95, 0), (puff, 0.18, 0)), 0.5, 0.5)
 
 
 def recharged():
@@ -145,7 +199,7 @@ def wind():
     return air[:n]
 
 
-SOUNDS = [blow, recharged, snowman_rise, snowman_burst, snow_step, freeze, ultimate_ready, ultimate_blow, level_cleared, wind]
+SOUNDS = [blow_classic, blow_long_pipe, blow_wide_horn, recharged, snowman_rise, snowman_burst, snow_step, freeze, ultimate_ready, ultimate_blow, level_cleared, wind]
 
 
 def save(index):

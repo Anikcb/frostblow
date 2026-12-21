@@ -2,7 +2,9 @@ class_name Sounds
 ## Plays the sound effects. Replace a file in the sounds folder to change a sound.
 
 const FILES := {
-	"blow": preload("res://sounds/blow.wav"),
+	"blow_classic": preload("res://sounds/blow_classic.wav"),
+	"blow_long_pipe": preload("res://sounds/blow_long_pipe.wav"),
+	"blow_wide_horn": preload("res://sounds/blow_wide_horn.wav"),
 	"recharged": preload("res://sounds/recharged.wav"),
 	"snowman_rise": preload("res://sounds/snowman_rise.wav"),
 	"snowman_burst": preload("res://sounds/snowman_burst.wav"),
