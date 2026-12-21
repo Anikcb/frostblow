@@ -22,9 +22,18 @@ The Windows version has not been tested on a real PC yet. If something does not 
 
 ## Choose your hero and gun
 
-Before you play, pick one of four people (Mika, Bruno, Suri or Leo) and one of three blow guns. The hero stands on a rotating stage, and you can drag to turn the view by hand. The people only look different, but each gun blows differently and has its own sound.
+Before you play, pick one of four Santas and one of three blow guns. The hero stands on a rotating stage, and you can drag to turn the view by hand. The Santas only look different, but each gun blows differently and has its own sound.
 
-![The selection screen, with a hero holding a blow gun](docs/choose.png)
+![The four Santas in the snowy forest](docs/santas.png)
+
+| Santa | Look |
+|---|---|
+| Neon Nick | Red velvet, wild curls and glowing goggles |
+| Silver Klaus | Silver silk, with a teddy bear in the sack |
+| King Noel | Midnight velvet and a royal crown |
+| Forest Nils | Deep green wool, braids and an old lantern |
+
+![The selection screen, with a Santa on a rotating stage](docs/choose.png)
 
 | Gun | Best for |
 |---|---|
@@ -64,8 +73,8 @@ To build the download files yourself on a Mac, install the export templates in G
 | Part | Used for |
 |---|---|
 | [Godot 4.8](https://godotengine.org) | The game engine: 3D graphics, physics, sound, particles and menus |
-| GDScript | All the game code, in 12 small scripts |
-| Godot shading language | Two shaders: snow on the branches, and frost on the screen edges |
+| GDScript | All the game code, in 14 small scripts |
+| Godot shading language | Four shaders: fluffy fur, velvet with woven patterns, snow on the branches, and frost on the screen edges |
 | Python 3 | Creates the sound effects, using only the standard library |
 | Git and GitHub | Version history, with a commit for each feature or fix |
 
@@ -76,7 +85,8 @@ The game uses Godot's Forward+ renderer. It has no plugins, and no downloaded mo
 Almost everything you see and hear is made from simple shapes, math or code:
 
 - **Forest:** the hills come from a noise function. Each tree starts as a trunk that keeps splitting into smaller branches, which gives 7 tree shapes that are placed at random. A shader puts snow on every surface that faces the sky.
-- **Heroes, snowmen and guns:** they are put together from spheres, cylinders, capsules, boxes and rings. All four heroes share one body, with different colors, hats and extras.
+- **Santas:** their coats, beards, hats and boots are smooth shapes that the code draws from curves. The fur is the same shape drawn 32 times, each time a little bigger and with only small dots left, so the dots look like hairs.
+- **Snowmen and guns:** they are put together from spheres, cylinders, capsules, boxes and rings.
 - **Snowmen:** they rise from the snow 12 to 26 metres away and walk straight at the hero. When a tree or another snowman blocks the way, they step to the side.
 - **Blow gun:** each shot is a moving ring of wind. It stops at the first snowman, tree or bit of ground it meets. Speed, reach and width are different for each gun.
 - **Ultimate Blow Gun:** a wall of wind grows out from the hero and blows away every snowman it passes.
@@ -91,16 +101,17 @@ Almost everything you see and hear is made from simple shapes, math or code:
 | `scripts/game.gd` | The rules: levels, timer, winning and freezing |
 | `scripts/world.gd` | The ground and the trees |
 | `scripts/hero.gd`, `scripts/snowman.gd` | How the hero and the snowmen move and act |
+| `scripts/santa.gd`, `scripts/shape.gd` | The four Santas, and the tool that draws smooth shapes |
 | `scripts/gust.gd`, `scripts/shockwave.gd` | The normal shot and the ultimate blast |
 | `scripts/choices.gd` | The list of heroes and guns |
 | `scripts/hud.gd` | The timer, menus, messages and selection screen |
 | `scripts/controls.gd` | All keys and mouse buttons |
-| `shaders/` | Snow on the trees and frost on the screen |
+| `shaders/` | Fur, velvet, snow on the trees and frost on the screen |
 | `sounds/`, `tools/make_sounds.py` | The sound files and the script that creates them |
 
 ## Change the game
 
 - **Difficulty:** open `scenes/main.tscn` and click **Main**. Level times, recharge time, and snowman speed and numbers are in the Inspector.
-- **Heroes and guns:** edit the lists in `scripts/choices.gd`. The 3D shapes are in `scenes/hero.tscn` and `scenes/guns`.
+- **Heroes and guns:** edit the lists in `scripts/choices.gd`. The Santas are built in `scripts/santa.gd`, and the gun shapes are in `scenes/guns`.
 - **Forest:** open `scenes/main.tscn` and click **World** to change the number of trees, the hills or the forest layout.
 - **Sounds:** replace a file in `sounds`, or edit `tools/make_sounds.py` and run `python3 tools/make_sounds.py`.
