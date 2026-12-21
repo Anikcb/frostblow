@@ -193,7 +193,10 @@ func _on_hero_touched() -> void:
 		return
 	_end_level(State.FROZEN)
 	hero.freeze()
-	hud.set_frost(1.0)
+	hud.set_frost(0.8)
+	# Let the player see the frozen hero before the message covers the view.
+	_ignore_start_until = Time.get_ticks_msec() + 2000
+	await get_tree().create_timer(1.8).timeout
 	hud.show_message(
 		"You froze!",
 		"A snowman touched you on level %d.\nYou blew away %d snowmen and had %d seconds left." % [level, blown, ceili(time_left)],
