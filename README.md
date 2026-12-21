@@ -22,7 +22,7 @@ The Windows version has not been tested on a real PC yet. If something does not 
 
 ## Choose your hero and gun
 
-Before you play, pick one of four Santas and one of three blow guns. The hero stands on a rotating stage, and you can drag to turn the view by hand. The Santas only look different, but each gun blows differently and has its own sound.
+Before you play, pick one of four Santas on the left and one of three blow guns on the right. Click a card, or use A / D for the Santa and W / S for the gun. Your Santa stands on a rotating stage, and you can drag to turn it by hand. The Santas only look different, but each gun blows differently and has its own sound.
 
 ![The four Santas in the snowy forest](docs/santas.png)
 
@@ -33,7 +33,7 @@ Before you play, pick one of four Santas and one of three blow guns. The hero st
 | King Noel | Midnight velvet and a royal crown |
 | Forest Nils | Deep green wool, braids and an old lantern |
 
-![The selection screen, with a Santa on a rotating stage](docs/choose.png)
+![The selection screen, with Santa cards on the left, gun cards on the right and the chosen Santa on a rotating stage](docs/choose.png)
 
 | Gun | Best for |
 |---|---|
@@ -73,7 +73,7 @@ To build the download files yourself on a Mac, install the export templates in G
 | Part | Used for |
 |---|---|
 | [Godot 4.8](https://godotengine.org) | The game engine: 3D graphics, physics, sound, particles and menus |
-| GDScript | All the game code, in 14 small scripts |
+| GDScript | All the game code, in 16 small scripts |
 | Godot shading language | Four shaders: fluffy fur, velvet with woven patterns, snow on the branches, and frost on the screen edges |
 | Python 3 | Creates the sound effects, using only the standard library |
 | Git and GitHub | Version history, with a commit for each feature or fix |
@@ -86,6 +86,7 @@ Almost everything you see and hear is made from simple shapes, math or code:
 
 - **Forest:** the hills come from a noise function. Each tree starts as a trunk that keeps splitting into smaller branches, which gives 7 tree shapes that are placed at random. A shader puts snow on every surface that faces the sky.
 - **Santas:** their coats, beards, hats and boots are smooth shapes that the code draws from curves. The fur is the same shape drawn 32 times, each time a little bigger and with only small dots left, so the dots look like hairs.
+- **Selection screen:** the pictures on the cards are taken from the real 3D models when the game starts, so they always match.
 - **Snowmen and guns:** they are put together from spheres, cylinders, capsules, boxes and rings.
 - **Snowmen:** they rise from the snow 12 to 26 metres away and walk straight at the hero. When a tree or another snowman blocks the way, they step to the side.
 - **Blow gun:** each shot is a moving ring of wind. It stops at the first snowman, tree or bit of ground it meets. Speed, reach and width are different for each gun.
@@ -104,7 +105,8 @@ Almost everything you see and hear is made from simple shapes, math or code:
 | `scripts/santa.gd`, `scripts/shape.gd` | The four Santas, and the tool that draws smooth shapes |
 | `scripts/gust.gd`, `scripts/shockwave.gd` | The normal shot and the ultimate blast |
 | `scripts/choices.gd` | The list of heroes and guns |
-| `scripts/hud.gd` | The timer, menus, messages and selection screen |
+| `scripts/chooser.gd`, `scripts/portrait.gd` | The selection screen, and the pictures on its cards |
+| `scripts/hud.gd` | The timer, menus and messages |
 | `scripts/controls.gd` | All keys and mouse buttons |
 | `shaders/` | Fur, velvet, snow on the trees and frost on the screen |
 | `sounds/`, `tools/make_sounds.py` | The sound files and the script that creates them |
