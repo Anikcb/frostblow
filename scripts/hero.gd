@@ -1,0 +1,72 @@
+class_name Hero
+extends CharacterBody3D
+## The player: walking, looking around, and the camera behind the back.
+
+@export var walk_speed := 6.0
+@export var mouse_sensitivity := 0.0025
+## How fast the arrow keys turn the camera, in turns per second.
+@export var key_turn_speed := 0.35
+
+## The game switches this on while a level is being played.
+var can_play := true
+## How far from the middle of the map the hero may go.
+var play_radius := 60.0
+
+var _stride := 0.0
+var _ignore_mouse_until := 0
+
+@onready var pivot: Node3D = $CameraPivot
+@onready var camera: Camera3D = $CameraPivot/Arm/Camera
+@onready var model: Node3D = $Model
+
+
+func _ready() -> void:
+	$CameraPivot/Arm.add_excluded_object(get_rid())
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if Time.get_ticks_msec() < _ignore_mouse_until:
+		return
+	if can_play and event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+		look(-event.relative.x * mouse_sensitivity, -event.relative.y * mouse_sensitivity)
+
+
+## Hides the pointer. Capturing it makes the mouse jump once, so skip that jump.
+func capture_mouse() -> void:
+	_ignore_mouse_until = Time.get_ticks_msec() + 150
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+
+func look(turn: float, tilt: float) -> void:
+	rotate_y(turn)
+	pivot.rotation.x = clampf(pivot.rotation.x + tilt, -0.7, 0.45)
+
+
+func _physics_process(delta: float) -> void:
+	var move := Vector2.ZERO
+	if can_play:
+		move = Input.get_vector("move_left", "move_right", "move_forward", "move_back")
+		look(Input.get_axis("turn_right", "turn_left") * key_turn_speed * TAU * delta, 0.0)
+
+	var goal := global_basis * Vector3(move.x, 0, move.y) * walk_speed
+	velocity.x = move_toward(velocity.x, goal.x, 40.0 * delta)
+	velocity.z = move_toward(velocity.z, goal.z, 40.0 * delta)
+	velocity.y -= 20.0 * delta
+	move_and_slide()
+
+	var flat := Vector2(global_position.x, global_position.z)
+	if flat.length() > play_radius:
+		flat = flat.normalized() * play_radius
+		global_position.x = flat.x
+		global_position.z = flat.y
+
+	_animate(delta)
+
+
+func _animate(delta: float) -> void:
+	var speed := Vector2(velocity.x, velocity.z).length() / walk_speed
+	_stride += delta * 11.0 * speed
+	var swing := sin(_stride) * 0.7 * speed
+	$Model/LegLeft.rotation.x = swing
+	$Model/LegRight.rotation.x = -swing
+	model.position.y = absf(sin(_stride)) * 0.05 * speed

@@ -1,0 +1,224 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/hero.gd" id="script"]
+
+[sub_resource type="StandardMaterial3D" id="coat"]
+albedo_color = Color(0.78, 0.16, 0.13, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="dark"]
+albedo_color = Color(0.13, 0.16, 0.24, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="skin"]
+albedo_color = Color(0.93, 0.72, 0.58, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="fur"]
+albedo_color = Color(0.95, 0.93, 0.88, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="gun"]
+albedo_color = Color(0.2, 0.24, 0.3, 1)
+metallic = 0.6
+roughness = 0.35
+
+[sub_resource type="StandardMaterial3D" id="brass"]
+albedo_color = Color(0.95, 0.66, 0.2, 1)
+metallic = 0.6
+roughness = 0.35
+
+[sub_resource type="CapsuleShape3D" id="body_shape"]
+radius = 0.35
+height = 1.8
+
+[sub_resource type="CylinderMesh" id="mesh_Coat"]
+material = SubResource("coat")
+top_radius = 0.2
+bottom_radius = 0.34
+height = 0.72
+
+[sub_resource type="TorusMesh" id="mesh_CoatTrim"]
+material = SubResource("fur")
+inner_radius = 0.26
+outer_radius = 0.38
+
+[sub_resource type="TorusMesh" id="mesh_Scarf"]
+material = SubResource("brass")
+inner_radius = 0.1
+outer_radius = 0.24
+
+[sub_resource type="SphereMesh" id="mesh_Head"]
+material = SubResource("skin")
+radius = 0.2
+height = 0.4
+
+[sub_resource type="SphereMesh" id="mesh_Hat"]
+material = SubResource("coat")
+radius = 0.225
+height = 0.225
+is_hemisphere = true
+
+[sub_resource type="TorusMesh" id="mesh_HatTrim"]
+material = SubResource("fur")
+inner_radius = 0.16
+outer_radius = 0.25
+
+[sub_resource type="SphereMesh" id="mesh_HatBall"]
+material = SubResource("fur")
+radius = 0.07
+height = 0.14
+
+[sub_resource type="CapsuleMesh" id="mesh_ArmRight"]
+material = SubResource("coat")
+radius = 0.085
+height = 0.58
+
+[sub_resource type="CapsuleMesh" id="mesh_ArmLeft"]
+material = SubResource("coat")
+radius = 0.085
+height = 0.66
+
+[sub_resource type="CapsuleMesh" id="mesh_TrouserLeft"]
+material = SubResource("dark")
+radius = 0.11
+height = 0.66
+
+[sub_resource type="BoxMesh" id="mesh_BootLeft"]
+material = SubResource("dark")
+size = Vector3(0.2, 0.16, 0.34)
+
+[sub_resource type="CapsuleMesh" id="mesh_TrouserRight"]
+material = SubResource("dark")
+radius = 0.11
+height = 0.66
+
+[sub_resource type="BoxMesh" id="mesh_BootRight"]
+material = SubResource("dark")
+size = Vector3(0.2, 0.16, 0.34)
+
+[sub_resource type="CapsuleMesh" id="mesh_Tank"]
+material = SubResource("brass")
+radius = 0.1
+height = 0.42
+
+[sub_resource type="CylinderMesh" id="mesh_Barrel"]
+material = SubResource("gun")
+top_radius = 0.06
+bottom_radius = 0.06
+height = 0.75
+
+[sub_resource type="CylinderMesh" id="mesh_Nozzle"]
+material = SubResource("brass")
+top_radius = 0.07
+bottom_radius = 0.17
+height = 0.24
+
+[sub_resource type="SphereShape3D" id="cam_shape"]
+radius = 0.25
+
+[node name="Hero" type="CharacterBody3D"]
+collision_layer = 4
+collision_mask = 3
+script = ExtResource("script")
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.9, 0)
+shape = SubResource("body_shape")
+
+[node name="Model" type="Node3D" parent="."]
+
+
+[node name="Coat" type="MeshInstance3D" parent="Model"]
+position = Vector3(0, 1.03, 0)
+mesh = SubResource("mesh_Coat")
+
+[node name="CoatTrim" type="MeshInstance3D" parent="Model"]
+position = Vector3(0, 0.69, 0)
+mesh = SubResource("mesh_CoatTrim")
+
+[node name="Scarf" type="MeshInstance3D" parent="Model"]
+position = Vector3(0, 1.4, 0)
+mesh = SubResource("mesh_Scarf")
+
+[node name="Head" type="MeshInstance3D" parent="Model"]
+position = Vector3(0, 1.58, 0)
+mesh = SubResource("mesh_Head")
+
+[node name="Hat" type="MeshInstance3D" parent="Model"]
+position = Vector3(0, 1.63, 0)
+mesh = SubResource("mesh_Hat")
+
+[node name="HatTrim" type="MeshInstance3D" parent="Model"]
+position = Vector3(0, 1.64, 0)
+mesh = SubResource("mesh_HatTrim")
+
+[node name="HatBall" type="MeshInstance3D" parent="Model"]
+position = Vector3(0, 1.88, 0)
+mesh = SubResource("mesh_HatBall")
+
+[node name="ArmRight" type="MeshInstance3D" parent="Model"]
+position = Vector3(0.29, 1.17, -0.2)
+rotation_degrees = Vector3(62, 0, 0)
+mesh = SubResource("mesh_ArmRight")
+
+[node name="ArmLeft" type="MeshInstance3D" parent="Model"]
+position = Vector3(-0.1, 1.15, -0.3)
+rotation_degrees = Vector3(68, -52, 0)
+mesh = SubResource("mesh_ArmLeft")
+
+[node name="LegLeft" type="Node3D" parent="Model"]
+position = Vector3(-0.14, 0.72, 0)
+
+[node name="TrouserLeft" type="MeshInstance3D" parent="Model/LegLeft"]
+position = Vector3(0, -0.33, 0)
+mesh = SubResource("mesh_TrouserLeft")
+
+[node name="BootLeft" type="MeshInstance3D" parent="Model/LegLeft"]
+position = Vector3(0, -0.64, -0.05)
+mesh = SubResource("mesh_BootLeft")
+
+[node name="LegRight" type="Node3D" parent="Model"]
+position = Vector3(0.14, 0.72, 0)
+
+[node name="TrouserRight" type="MeshInstance3D" parent="Model/LegRight"]
+position = Vector3(0, -0.33, 0)
+mesh = SubResource("mesh_TrouserRight")
+
+[node name="BootRight" type="MeshInstance3D" parent="Model/LegRight"]
+position = Vector3(0, -0.64, -0.05)
+mesh = SubResource("mesh_BootRight")
+
+[node name="Gun" type="Node3D" parent="Model"]
+position = Vector3(0.26, 1.12, -0.45)
+
+[node name="Tank" type="MeshInstance3D" parent="Model/Gun"]
+position = Vector3(0, 0.11, 0.1)
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("mesh_Tank")
+
+[node name="Barrel" type="MeshInstance3D" parent="Model/Gun"]
+position = Vector3(0, 0, -0.2)
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("mesh_Barrel")
+
+[node name="Nozzle" type="MeshInstance3D" parent="Model/Gun"]
+position = Vector3(0, 0, -0.66)
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("mesh_Nozzle")
+
+[node name="Muzzle" type="Marker3D" parent="Model/Gun"]
+position = Vector3(0, 0, -0.8)
+
+[node name="CameraPivot" type="Node3D" parent="."]
+position = Vector3(0.55, 1.75, 0)
+rotation = Vector3(-0.12, 0, 0)
+
+[node name="Arm" type="SpringArm3D" parent="CameraPivot"]
+shape = SubResource("cam_shape")
+spring_length = 4.2
+
+[node name="Camera" type="Camera3D" parent="CameraPivot/Arm"]
+current = true
+fov = 70.0
+far = 200.0
