@@ -5,6 +5,7 @@ extends CPUParticles3D
 
 static func make(parent: Node, at: Vector3, push: Vector3, flakes: int, seconds: float) -> void:
 	var burst := SnowBurst.new()
+	burst.process_mode = PROCESS_MODE_PAUSABLE
 	burst.amount = flakes
 	burst.lifetime = seconds
 	burst.one_shot = true

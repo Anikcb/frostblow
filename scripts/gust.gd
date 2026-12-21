@@ -13,6 +13,7 @@ var _travelled := 0.0
 static func shoot(parent: Node, from: Vector3, towards: Vector3) -> void:
 	var gust := Gust.new()
 	gust.direction = towards.normalized()
+	gust.process_mode = PROCESS_MODE_PAUSABLE
 	parent.add_child(gust)
 	gust.global_position = from
 	gust.look_at(from + gust.direction, Vector3.UP if absf(gust.direction.y) < 0.95 else Vector3.RIGHT)

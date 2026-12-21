@@ -117,6 +117,17 @@ height = 0.24
 [sub_resource type="SphereShape3D" id="cam_shape"]
 radius = 0.25
 
+[sub_resource type="StandardMaterial3D" id="ice"]
+transparency = 1
+albedo_color = Color(0.55, 0.83, 1, 0.38)
+metallic_specular = 0.9
+roughness = 0.08
+rim_enabled = true
+
+[sub_resource type="BoxMesh" id="mesh_ice"]
+material = SubResource("ice")
+size = Vector3(1.15, 2.15, 1.5)
+
 [node name="Hero" type="CharacterBody3D"]
 collision_layer = 4
 collision_mask = 3
@@ -222,3 +233,16 @@ spring_length = 4.2
 current = true
 fov = 70.0
 far = 200.0
+
+[node name="Glow" type="OmniLight3D" parent="Model/Gun"]
+visible = false
+position = Vector3(0, 0.3, -0.5)
+light_color = Color(1, 0.7, 0.25, 1)
+light_energy = 4.0
+omni_range = 5.0
+
+[node name="Ice" type="MeshInstance3D" parent="."]
+visible = false
+position = Vector3(0, 1.02, -0.2)
+rotation_degrees = Vector3(0, 8, 0)
+mesh = SubResource("mesh_ice")

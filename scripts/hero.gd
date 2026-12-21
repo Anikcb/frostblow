@@ -2,6 +2,8 @@ class_name Hero
 extends CharacterBody3D
 ## The player: walking, looking around, and the camera behind the back.
 
+const FROST_SKIN := preload("res://scenes/frost_skin.tres")
+
 @export var walk_speed := 6.0
 @export var mouse_sensitivity := 0.0025
 ## How fast the arrow keys turn the camera, in turns per second.
@@ -70,6 +72,35 @@ func _physics_process(delta: float) -> void:
 	if can_play and charge >= 1.0 and Input.is_action_pressed("blow"):
 		blow()
 	_animate(delta)
+
+
+## Puts the hero back at the start of a level, warm and with an empty gun.
+func reset(at: Vector3) -> void:
+	global_position = at
+	velocity = Vector3.ZERO
+	rotation = Vector3.ZERO
+	pivot.rotation.x = -0.12
+	charge = 0.0
+	show_ultimate_gun(false)
+	_set_ice(false)
+
+
+func freeze() -> void:
+	velocity = Vector3.ZERO
+	_set_ice(true)
+	SnowBurst.make(get_parent(), global_position + Vector3.UP, Vector3.UP * 2.0, 40, 1.2)
+
+
+func _set_ice(frozen: bool) -> void:
+	$Ice.visible = frozen
+	for part: MeshInstance3D in model.find_children("*", "MeshInstance3D"):
+		part.material_overlay = FROST_SKIN if frozen else null
+
+
+## The ultimate gun is the same gun, but big and glowing.
+func show_ultimate_gun(on: bool) -> void:
+	$Model/Gun.scale = Vector3.ONE * (1.7 if on else 1.0)
+	$Model/Gun/Glow.visible = on
 
 
 ## Shoots one gust at whatever is under the crosshair.
